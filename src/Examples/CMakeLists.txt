@@ -1,4 +1,4 @@
-﻿include(${PROJECT_SOURCE_DIR}/cmake/Example.cmake)
+include(${PROJECT_SOURCE_DIR}/cmake/Example.cmake)
 
 add_subdirectory(ClassifyTreeViewExample)
 add_subdirectory(DrawerExample)
@@ -18,6 +18,7 @@ add_subdirectory(PathBrowserExample)
 add_subdirectory(DigitKeyboardExample)
 add_subdirectory(SwitchButtonExample)
 add_subdirectory(CircleProgressBarExample)
+add_subdirectory(ColorLegendExample)
 add_subdirectory(MultiPageViewExample)
 add_subdirectory(RecentViewExample)
 add_subdirectory(SelectionButtonBoxExample)
