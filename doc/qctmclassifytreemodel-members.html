@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <!-- QCtmClassifyTreeModel.cpp -->
   <meta name="description" content="标准归类树 model.">
-  <title>List of All Members for QCtmClassifyTreeModel | QCustomUi 1.24.0</title>
+  <meta name="keywords" content="auto-generated">
+  <title>List of All Members for QCtmClassifyTreeModel | QCustomUi 1.25.0</title>
   <link rel="stylesheet" type="text/css" href="style/offline-simple.css" />
   <script type="text/javascript">
     document.getElementsByTagName("link").item(0).setAttribute("href", "style/offline.css");
@@ -26,10 +27,10 @@
     <div class="main-rounded">
         <div class="navigationbar">
         <ul>
-<li><a href="index.html">QCustomUi 1.24.0</a></li>
+<li><a href="index.html">QCustomUi 1.25.0</a></li>
 <li><a href="qcustomui-module.html" translate="no">QCustomUi</a></li>
 <li>QCtmClassifyTreeModel</li>
-<li id="buildversion">QCustomUi 1.24.0 Reference Documentation</li>
+<li id="buildversion">QCustomUi 1.25.0 Reference Documentation</li>
     </ul>
     </div>
 </div>
@@ -73,6 +74,8 @@
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#columnsInserted" translate="no">columnsInserted</a></b></span>(const QModelIndex &amp;, int, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#columnsMoved" translate="no">columnsMoved</a></b></span>(const QModelIndex &amp;, int, int, const QModelIndex &amp;, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#columnsRemoved" translate="no">columnsRemoved</a></b></span>(const QModelIndex &amp;, int, int)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#compareData" translate="no">compareData</a></b></span>(const QVariant &amp;, const QVariant &amp;) : Qt::weak_ordering</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#compareData-1" translate="no">compareData</a></b></span>(const QVariant &amp;, const QVariant &amp;, const QCollator &amp;) : Qt::weak_ordering</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#connect" translate="no">connect</a></b></span>(const QObject *, const QMetaMethod &amp;, const QObject *, const QMetaMethod &amp;, Qt::ConnectionType) : QMetaObject::Connection</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#connect-1" translate="no">connect</a></b></span>(const QObject *, const char *, const QObject *, const char *, Qt::ConnectionType) : QMetaObject::Connection</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#connect-2" translate="no">connect</a></b></span>(const QObject *, PointerToMemberFunction, Functor) : QMetaObject::Connection</li>
@@ -88,12 +91,14 @@
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#dataChanged" translate="no">dataChanged</a></b></span>(const QModelIndex &amp;, const QModelIndex &amp;, const QList&lt;int&gt; &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#deleteLater" translate="no">deleteLater</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#destroyed" translate="no">destroyed</a></b></span>(QObject *)</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect" translate="no">disconnect</a></b></span>(const QMetaObject::Connection &amp;) : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-1" translate="no">disconnect</a></b></span>(const QObject *, const QMetaMethod &amp;, const QObject *, const QMetaMethod &amp;) : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-2" translate="no">disconnect</a></b></span>(const QObject *, const char *, const QObject *, const char *) : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-3" translate="no">disconnect</a></b></span>(const QObject *, const char *) const : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-4" translate="no">disconnect</a></b></span>(const char *, const QObject *, const char *) const : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-5" translate="no">disconnect</a></b></span>(const QObject *, PointerToMemberFunction, const QObject *, PointerToMemberFunction) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect" translate="no">disconnect</a></b></span>(QMetaObject::Connection &amp;) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-1" translate="no">disconnect</a></b></span>(QMetaObject::Connection &amp;&amp;) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-2" translate="no">disconnect</a></b></span>(const QMetaObject::Connection &amp;) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-3" translate="no">disconnect</a></b></span>(const QObject *, const QMetaMethod &amp;, const QObject *, const QMetaMethod &amp;) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-4" translate="no">disconnect</a></b></span>(const QObject *, const char *, const QObject *, const char *) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-5" translate="no">disconnect</a></b></span>(const QObject *, const char *) const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-6" translate="no">disconnect</a></b></span>(const char *, const QObject *, const char *) const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnect-7" translate="no">disconnect</a></b></span>(const QObject *, PointerToMemberFunction, const QObject *, PointerToMemberFunction) : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#disconnectNotify" translate="no">disconnectNotify</a></b></span>(const QMetaMethod &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#dropMimeData" translate="no">dropMimeData</a></b></span>(const QMimeData *, Qt::DropAction, int, int, const QModelIndex &amp;) : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#dumpObjectInfo" translate="no">dumpObjectInfo</a></b></span>() const</li>
@@ -119,9 +124,9 @@
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#hasIndex" translate="no">hasIndex</a></b></span>(int, int, const QModelIndex &amp;) const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#headerData" translate="no">headerData</a></b></span>(int, Qt::Orientation, int) const : QVariant</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#headerDataChanged" translate="no">headerDataChanged</a></b></span>(Qt::Orientation, int, int)</li>
+</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><span class="name"><b><a href="qctmclassifytreemodel.html#index" translate="no">index</a></b></span>(int, int, const QModelIndex &amp;) const : QModelIndex</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#index" translate="no">index</a></b></span>(int, int, const QModelIndex &amp;) const : QModelIndex</li>
-</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><span class="name"><b><a href="qctmclassifytreemodel.html#indexFromItem" translate="no">indexFromItem</a></b></span>(const QCtmClassifyTreeItem *) const : QModelIndex</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qobject.html#inherits" translate="no">inherits</a></b></span>(const char *) const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="https://doc.qt.io/qt/qabstractitemmodel.html#insertColumn" translate="no">insertColumn</a></b></span>(int, const QModelIndex &amp;) : bool</li>

@@ -1,4 +1,4 @@
-﻿/*********************************************************************************
+/*********************************************************************************
 **                                                                              **
 **  Copyright (C) 2019-2026 LiLong                                              **
 **  This file is part of QCustomUi.                                             **
@@ -817,6 +817,9 @@ void QCtmMessageBox::detectEscapeButton() const
     }
 }
 
+/*!
+    \internal 处理超时自动关闭事件.
+*/
 void QCtmMessageBox::onTimeout()
 {
     if (m_impl->timeline.state() != QTimeLine::NotRunning)

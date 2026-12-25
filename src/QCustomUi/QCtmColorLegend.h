@@ -28,6 +28,7 @@
 #include <QColor>
 #include <QFont>
 #include <QPen>
+#include <QPoint>
 #include <QString>
 #include <QWidget>
 
@@ -39,12 +40,19 @@ class QCUSTOMUI_EXPORT QCtmColorLegend : public QWidget
 public:
     explicit QCtmColorLegend(Qt::Orientation orientation, QWidget* parent = nullptr);
     ~QCtmColorLegend();
+    void clear();
+    int count() const;
+    int indexOf(QCtmColorLegendBlock* block) const;
+    QCtmColorLegendBlock* block(int index) const;
+    QCtmColorLegendBlock* blockAt(const QPoint& position) const;
+    void removeBlock(QCtmColorLegendBlock* block);
+    QCtmColorLegendBlock* insertBlock(int index);
     QCtmColorLegendBlock* addBlock();
     void setOrientation(Qt::Orientation orientation);
     Qt::Orientation orientation() const;
 
 protected:
-    void paintEvent(QPaintEvent* event) override;
+    void paintEvent(QPaintEvent*) override;
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 

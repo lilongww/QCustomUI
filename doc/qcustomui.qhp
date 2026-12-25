@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QtHelpProject version="1.0">
-    <namespace>com.qcustomui.1.24.0</namespace>
+    <namespace>com.qcustomui.1.25.0</namespace>
     <virtualFolder>qcustomui</virtualFolder>
     <metaData name="version" value=""/>
     <customFilter name="QCustomUi">
@@ -55,6 +55,12 @@
                     </section>
                     <section ref="qctmcolor.html" title="QCtmColor Class Reference">
                         <section ref="qctmcolor-members.html" title="List of all members"/>
+                    </section>
+                    <section ref="qctmcolorlegend.html" title="QCtmColorLegend Class Reference">
+                        <section ref="qctmcolorlegend-members.html" title="List of all members"/>
+                    </section>
+                    <section ref="qctmcolorlegendblock.html" title="QCtmColorLegendBlock Class Reference">
+                        <section ref="qctmcolorlegendblock-members.html" title="List of all members"/>
                     </section>
                     <section ref="qctmcombobox.html" title="QCtmComboBox Class Reference">
                         <section ref="qctmcombobox-members.html" title="List of all members"/>
@@ -250,6 +256,8 @@
             <keyword name="QCtmColor::Color8" id="QCtmColor::Color8" ref="qctmcolor.html#Colors-enum"/>
             <keyword name="QCtmColor::Color9" id="QCtmColor::Color9" ref="qctmcolor.html#Colors-enum"/>
             <keyword name="QCtmColor::Colors" id="QCtmColor::Colors" ref="qctmcolor.html#Colors-enum"/>
+            <keyword name="QCtmColorLegend" id="QCtmColorLegend" ref="qctmcolorlegend.html"/>
+            <keyword name="QCtmColorLegendBlock" id="QCtmColorLegendBlock" ref="qctmcolorlegendblock.html"/>
             <keyword name="QCtmComboBox" id="QCtmComboBox" ref="qctmcombobox.html"/>
             <keyword name="QCtmDialog" id="QCtmDialog" ref="qctmdialog.html"/>
             <keyword name="QCtmDigitKeyboard" id="QCtmDigitKeyboard" ref="qctmdigitkeyboard.html"/>
@@ -390,6 +398,7 @@
             <keyword name="addAction" id="QCtmNavigationBar::addAction" ref="qctmnavigationbar.html#addAction"/>
             <keyword name="addAction" id="QCtmNavigationSideBar::addAction" ref="qctmnavigationsidebar.html#addAction"/>
             <keyword name="addAction" id="QCtmTabPage::addAction" ref="qctmtabpage.html#addAction"/>
+            <keyword name="addBlock" id="QCtmColorLegend::addBlock" ref="qctmcolorlegend.html#addBlock"/>
             <keyword name="addButton" id="QCtmMessageBox::addButton" ref="qctmmessagebox.html#addButton"/>
             <keyword name="addButton" id="QCtmTableViewButtonsDelegate::addButton" ref="qctmtableviewbuttonsdelegate.html#addButton"/>
             <keyword name="addChild" id="QCtmClassifyTreeGroupItem::addChild" ref="qctmclassifytreegroupitem.html#addChild"/>
@@ -416,6 +425,14 @@
             <keyword name="barWidth" id="QCtmCircleProgressBar::barWidth" ref="qctmcircleprogressbar.html#barWidth"/>
             <keyword name="barWidth" id="QCtmCircleProgressBar::barWidth" ref="qctmcircleprogressbar.html#barWidth-prop"/>
             <keyword name="bindBox" id="QCtmDigitKeyboard::bindBox" ref="qctmdigitkeyboard.html#bindBox"/>
+            <keyword name="block" id="QCtmColorLegend::block" ref="qctmcolorlegend.html#block"/>
+            <keyword name="blockAt" id="QCtmColorLegend::blockAt" ref="qctmcolorlegend.html#blockAt"/>
+            <keyword name="borderBottom" id="QCtmColorLegendBlock::borderBottom" ref="qctmcolorlegendblock.html#borderBottom"/>
+            <keyword name="borderLeft" id="QCtmColorLegendBlock::borderLeft" ref="qctmcolorlegendblock.html#borderLeft"/>
+            <keyword name="borderRight" id="QCtmColorLegendBlock::borderRight" ref="qctmcolorlegendblock.html#borderRight"/>
+            <keyword name="borderTop" id="QCtmColorLegendBlock::borderTop" ref="qctmcolorlegendblock.html#borderTop"/>
+            <keyword name="brush" id="QCtmColorLegendBlock::brush" ref="qctmcolorlegendblock.html#brush"/>
+            <keyword name="buttonClicked" id="QCtmTableViewButtonsDelegate::buttonClicked" ref="qctmtableviewbuttonsdelegate.html#buttonClicked"/>
             <keyword name="buttonSize" id="QCtmTableViewButtonsDelegate::buttonSize" ref="qctmtableviewbuttonsdelegate.html#buttonSize"/>
             <keyword name="cancel" id="QCtmLoadingDialog::cancel" ref="qctmloadingdialog.html#cancel"/>
             <keyword name="cancelEditor" id="QCtmPathBrowser::cancelEditor" ref="qctmpathbrowser.html#cancelEditor"/>
@@ -450,10 +467,12 @@
             <keyword name="clear" id="QCtmAbstractLogModel::clear" ref="qctmabstractlogmodel.html#clear"/>
             <keyword name="clear" id="QCtmAbstractMessageTipModel::clear" ref="qctmabstractmessagetipmodel.html#clear"/>
             <keyword name="clear" id="QCtmClassifyTreeGroupItem::clear" ref="qctmclassifytreegroupitem.html#clear"/>
+            <keyword name="clear" id="QCtmColorLegend::clear" ref="qctmcolorlegend.html#clear"/>
             <keyword name="clear" id="QCtmIPAddressEdit::clear" ref="qctmipaddressedit.html#clear"/>
             <keyword name="clear" id="QCtmLogModel::clear" ref="qctmlogmodel.html#clear"/>
             <keyword name="clear" id="QCtmLogWidget::clear" ref="qctmlogwidget.html#clear"/>
             <keyword name="clearAll" id="QCtmMessageTipView::clearAll" ref="qctmmessagetipview.html#clearAll"/>
+            <keyword name="clearValue" id="QCtmColorLegendBlock::clearValue" ref="qctmcolorlegendblock.html#clearValue"/>
             <keyword name="clickedButton" id="QCtmMessageBox::clickedButton" ref="qctmmessagebox.html#clickedButton"/>
             <keyword name="closeButtonClicked" id="QCtmMessageTipView::closeButtonClicked" ref="qctmmessagetipview.html#closeButtonClicked"/>
             <keyword name="closeButtonIcon" id="QCtmMessageTipView::closeButtonIcon" ref="qctmmessagetipview.html#closeButtonIcon"/>
@@ -475,6 +494,7 @@
             <keyword name="copy" id="QCtmLogWidget::copy" ref="qctmlogwidget.html#copy"/>
             <keyword name="cornerWidget" id="QCtmTabPage::cornerWidget" ref="qctmtabpage.html#cornerWidget"/>
             <keyword name="count" id="QCtmClassifyTreeGroupItem::count" ref="qctmclassifytreegroupitem.html#count"/>
+            <keyword name="count" id="QCtmColorLegend::count" ref="qctmcolorlegend.html#count"/>
             <keyword name="count" id="QCtmDrawerItemWidget::count" ref="qctmdraweritemwidget.html#count"/>
             <keyword name="count" id="QCtmDrawerWidget::count" ref="qctmdrawerwidget.html#count"/>
             <keyword name="count" id="QCtmNavigationBar::count" ref="qctmnavigationbar.html#count"/>
@@ -494,6 +514,7 @@
             <keyword name="dataOfIndex" id="QCtmRecentModel::dataOfIndex" ref="qctmrecentmodel.html#dataOfIndex"/>
             <keyword name="dateTime" id="QCtmLogData::dateTime" ref="qctmlogdata.html#dateTime"/>
             <keyword name="dateTime" id="QCtmMessageTipData::dateTime" ref="qctmmessagetipdata.html#dateTime"/>
+            <keyword name="decimal" id="QCtmColorLegendBlock::decimal" ref="qctmcolorlegendblock.html#decimal"/>
             <keyword name="decimals" id="QCtmDigitKeyboard::decimals" ref="qctmdigitkeyboard.html#decimals"/>
             <keyword name="decimals" id="QCtmDigitKeyboard::decimals" ref="qctmdigitkeyboard.html#decimals-prop"/>
             <keyword name="decoration" id="QCtmMessageTipView::decoration" ref="qctmmessagetipview.html#decoration"/>
@@ -643,6 +664,7 @@
             <keyword name="index" id="QCtmRecentModel::index" ref="qctmrecentmodel.html#index"/>
             <keyword name="indexAt" id="QCtmClassifyTreeView::indexAt" ref="qctmclassifytreeview.html#indexAt"/>
             <keyword name="indexFromItem" id="QCtmClassifyTreeModel::indexFromItem" ref="qctmclassifytreemodel.html#indexFromItem"/>
+            <keyword name="indexOf" id="QCtmColorLegend::indexOf" ref="qctmcolorlegend.html#indexOf"/>
             <keyword name="indexOf" id="QCtmDrawerItemWidget::indexOf" ref="qctmdraweritemwidget.html#indexOf"/>
             <keyword name="indexOf" id="QCtmDrawerWidget::indexOf" ref="qctmdrawerwidget.html#indexOf"/>
             <keyword name="indexOf" id="QCtmNavigationBar::indexOf" ref="qctmnavigationbar.html#indexOf"/>
@@ -665,6 +687,7 @@
             <keyword name="insertAction" id="QCtmNavigationBar::insertAction" ref="qctmnavigationbar.html#insertAction"/>
             <keyword name="insertAction" id="QCtmNavigationSideBar::insertAction" ref="qctmnavigationsidebar.html#insertAction"/>
             <keyword name="insertAction" id="QCtmTabPage::insertAction" ref="qctmtabpage.html#insertAction"/>
+            <keyword name="insertBlock" id="QCtmColorLegend::insertBlock" ref="qctmcolorlegend.html#insertBlock"/>
             <keyword name="insertChild" id="QCtmClassifyTreeGroupItem::insertChild" ref="qctmclassifytreegroupitem.html#insertChild"/>
             <keyword name="insertColumns" id="QCtmAbstractLogModel::insertColumns" ref="qctmabstractlogmodel.html#insertColumns"/>
             <keyword name="insertHelp" id="QCtmNavigationBar::insertHelp" ref="qctmnavigationbar.html#insertHelp"/>
@@ -746,6 +769,7 @@
             <keyword name="minimum" id="QCtmULongLongSpinBox::minimum" ref="qctmulonglongspinbox.html#minimum"/>
             <keyword name="minimum" id="QCtmULongLongSpinBox::minimum" ref="qctmulonglongspinbox.html#minimum-prop"/>
             <keyword name="minimumSizeHint" id="QCtmCircleProgressBar::minimumSizeHint" ref="qctmcircleprogressbar.html#minimumSizeHint"/>
+            <keyword name="minimumSizeHint" id="QCtmColorLegend::minimumSizeHint" ref="qctmcolorlegend.html#minimumSizeHint"/>
             <keyword name="minimumSizeHint" id="QCtmDigitKeyboard::minimumSizeHint" ref="qctmdigitkeyboard.html#minimumSizeHint"/>
             <keyword name="minimumSizeHint" id="QCtmEditLabel::minimumSizeHint" ref="qctmeditlabel.html#minimumSizeHint"/>
             <keyword name="minimumSizeHint" id="QCtmIPAddressEdit::minimumSizeHint" ref="qctmipaddressedit.html#minimumSizeHint"/>
@@ -811,6 +835,8 @@
             <keyword name="onWindowTitleChanged" id="QCtmAbstractTitleBar::onWindowTitleChanged" ref="qctmabstracttitlebar.html#onWindowTitleChanged"/>
             <keyword name="onWindowTitleChanged" id="QCtmTitleBar::onWindowTitleChanged" ref="qctmtitlebar.html#onWindowTitleChanged"/>
             <keyword name="operator=" id="QCtmSignalBlocker::operator=" ref="qctmsignalblocker.html#operator-eq"/>
+            <keyword name="orientation" id="QCtmColorLegend::orientation" ref="qctmcolorlegend.html#orientation"/>
+            <keyword name="orientation" id="QCtmColorLegend::orientation" ref="qctmcolorlegend.html#orientation-prop"/>
             <keyword name="orientation" id="QCtmRangeSlider::orientation" ref="qctmrangeslider.html#orientation"/>
             <keyword name="orientation" id="QCtmRangeSlider::orientation" ref="qctmrangeslider.html#orientation-prop"/>
             <keyword name="orientation" id="QCtmSelectionButtonBox::orientation" ref="qctmselectionbuttonbox.html#orientation"/>
@@ -827,6 +853,7 @@
             <keyword name="paint" id="QCtmTableViewButtonsDelegate::paint" ref="qctmtableviewbuttonsdelegate.html#paint"/>
             <keyword name="paintEvent" id="QCtmCircleProgressBar::paintEvent" ref="qctmcircleprogressbar.html#paintEvent"/>
             <keyword name="paintEvent" id="QCtmClassifyTreeView::paintEvent" ref="qctmclassifytreeview.html#paintEvent"/>
+            <keyword name="paintEvent" id="QCtmColorLegend::paintEvent" ref="qctmcolorlegend.html#paintEvent"/>
             <keyword name="paintEvent" id="QCtmIPAddressEdit::paintEvent" ref="qctmipaddressedit.html#paintEvent"/>
             <keyword name="paintEvent" id="QCtmNavigationSidePane::paintEvent" ref="qctmnavigationsidepane.html#paintEvent"/>
             <keyword name="paintEvent" id="QCtmPathBrowser::paintEvent" ref="qctmpathbrowser.html#paintEvent"/>
@@ -845,6 +872,8 @@
             <keyword name="path" id="QCtmPathBrowser::path" ref="qctmpathbrowser.html#path"/>
             <keyword name="path" id="QCtmPathBrowser::path" ref="qctmpathbrowser.html#path-prop"/>
             <keyword name="path" id="QCtmRecentData::path" ref="qctmrecentdata.html#path-var"/>
+            <keyword name="pathChanged" id="QCtmPathBrowser::pathChanged" ref="qctmpathbrowser.html#pathChanged"/>
+            <keyword name="pathClicked" id="QCtmPathBrowser::pathClicked" ref="qctmpathbrowser.html#pathClicked"/>
             <keyword name="penCapStyle" id="QCtmCircleProgressBar::penCapStyle" ref="qctmcircleprogressbar.html#penCapStyle"/>
             <keyword name="penCapStyle" id="QCtmCircleProgressBar::penCapStyle" ref="qctmcircleprogressbar.html#penCapStyle-prop"/>
             <keyword name="popup" id="QCtmNavigationSidePane::popup" ref="qctmnavigationsidepane.html#popup"/>
@@ -870,6 +899,7 @@
             <keyword name="relayoutNodes" id="QCtmClassifyTreeView::relayoutNodes" ref="qctmclassifytreeview.html#relayoutNodes"/>
             <keyword name="remove" id="QCtmSelectionButtonBox::remove" ref="qctmselectionbuttonbox.html#remove"/>
             <keyword name="removeAction" id="QCtmDrawerItemWidget::removeAction" ref="qctmdraweritemwidget.html#removeAction"/>
+            <keyword name="removeBlock" id="QCtmColorLegend::removeBlock" ref="qctmcolorlegend.html#removeBlock"/>
             <keyword name="removeButton" id="QCtmMessageBox::removeButton" ref="qctmmessagebox.html#removeButton"/>
             <keyword name="removeChild" id="QCtmClassifyTreeGroupItem::removeChild" ref="qctmclassifytreegroupitem.html#removeChild"/>
             <keyword name="removeColumns" id="QCtmAbstractLogModel::removeColumns" ref="qctmabstractlogmodel.html#removeColumns"/>
@@ -913,6 +943,11 @@
             <keyword name="setBackgroundBrush" id="QCtmCircleProgressBar::setBackgroundBrush" ref="qctmcircleprogressbar.html#setBackgroundBrush"/>
             <keyword name="setBarBrush" id="QCtmCircleProgressBar::setBarBrush" ref="qctmcircleprogressbar.html#setBarBrush"/>
             <keyword name="setBarWidth" id="QCtmCircleProgressBar::setBarWidth" ref="qctmcircleprogressbar.html#setBarWidth"/>
+            <keyword name="setBorderBottom" id="QCtmColorLegendBlock::setBorderBottom" ref="qctmcolorlegendblock.html#setBorderBottom"/>
+            <keyword name="setBorderLeft" id="QCtmColorLegendBlock::setBorderLeft" ref="qctmcolorlegendblock.html#setBorderLeft"/>
+            <keyword name="setBorderRight" id="QCtmColorLegendBlock::setBorderRight" ref="qctmcolorlegendblock.html#setBorderRight"/>
+            <keyword name="setBorderTop" id="QCtmColorLegendBlock::setBorderTop" ref="qctmcolorlegendblock.html#setBorderTop"/>
+            <keyword name="setBrush" id="QCtmColorLegendBlock::setBrush" ref="qctmcolorlegendblock.html#setBrush"/>
             <keyword name="setButtonSize" id="QCtmTableViewButtonsDelegate::setButtonSize" ref="qctmtableviewbuttonsdelegate.html#setButtonSize"/>
             <keyword name="setCancelEnable" id="QCtmLoadingDialog::setCancelEnable" ref="qctmloadingdialog.html#setCancelEnable"/>
             <keyword name="setCentralWidget" id="QCtmDialog::setCentralWidget" ref="qctmdialog.html#setCentralWidget"/>
@@ -935,6 +970,7 @@
             <keyword name="setData" id="QCtmMultiPageStringListModel::setData" ref="qctmmultipagestringlistmodel.html#setData"/>
             <keyword name="setData" id="QCtmRecentModel::setData" ref="qctmrecentmodel.html#setData"/>
             <keyword name="setDateTime" id="QCtmMessageTipData::setDateTime" ref="qctmmessagetipdata.html#setDateTime"/>
+            <keyword name="setDecimal" id="QCtmColorLegendBlock::setDecimal" ref="qctmcolorlegendblock.html#setDecimal"/>
             <keyword name="setDecimals" id="QCtmDigitKeyboard::setDecimals" ref="qctmdigitkeyboard.html#setDecimals"/>
             <keyword name="setDecoration" id="QCtmMessageTipView::setDecoration" ref="qctmmessagetipview.html#setDecoration"/>
             <keyword name="setDefaultButton" id="QCtmMessageBox::setDefaultButton" ref="qctmmessagebox.html#setDefaultButton"/>
@@ -1013,6 +1049,7 @@
             <keyword name="setMovie" id="QCtmLoadingDialog::setMovie" ref="qctmloadingdialog.html#setMovie"/>
             <keyword name="setNavigationBar" id="QCtmNavigationSidePane::setNavigationBar" ref="qctmnavigationsidepane.html#setNavigationBar"/>
             <keyword name="setNavigationBar" id="QCtmWindow::setNavigationBar" ref="qctmwindow.html#setNavigationBar"/>
+            <keyword name="setOrientation" id="QCtmColorLegend::setOrientation" ref="qctmcolorlegend.html#setOrientation"/>
             <keyword name="setOrientation" id="QCtmRangeSlider::setOrientation" ref="qctmrangeslider.html#setOrientation"/>
             <keyword name="setOrientation" id="QCtmSelectionButtonBox::setOrientation" ref="qctmselectionbuttonbox.html#setOrientation"/>
             <keyword name="setOrientation" id="QCtmStageProgressBar::setOrientation" ref="qctmstageprogressbar.html#setOrientation"/>
@@ -1059,14 +1096,19 @@
             <keyword name="setStatusBar" id="QCtmWindow::setStatusBar" ref="qctmwindow.html#setStatusBar"/>
             <keyword name="setStepType" id="QCtmLongLongSpinBox::setStepType" ref="qctmlonglongspinbox.html#setStepType"/>
             <keyword name="setStepType" id="QCtmULongLongSpinBox::setStepType" ref="qctmulonglongspinbox.html#setStepType"/>
+            <keyword name="setStretch" id="QCtmColorLegendBlock::setStretch" ref="qctmcolorlegendblock.html#setStretch"/>
             <keyword name="setStretchFactor" id="QCtmToolBox::setStretchFactor" ref="qctmtoolbox.html#setStretchFactor"/>
             <keyword name="setStringList" id="QCtmMultiPageStringListModel::setStringList" ref="qctmmultipagestringlistmodel.html#setStringList"/>
             <keyword name="setSuffix" id="QCtmLongLongSpinBox::setSuffix" ref="qctmlonglongspinbox.html#setSuffix"/>
             <keyword name="setSuffix" id="QCtmULongLongSpinBox::setSuffix" ref="qctmulonglongspinbox.html#setSuffix"/>
             <keyword name="setText" id="QCtmClassifyTreeItem::setText" ref="qctmclassifytreeitem.html#setText"/>
+            <keyword name="setText" id="QCtmColorLegendBlock::setText" ref="qctmcolorlegendblock.html#setText"/>
             <keyword name="setText" id="QCtmMessageBox::setText" ref="qctmmessagebox.html#setText"/>
             <keyword name="setText" id="QCtmSelectionButtonBox::setText" ref="qctmselectionbuttonbox.html#setText"/>
             <keyword name="setText" id="QCtmStageProgressBar::setText" ref="qctmstageprogressbar.html#setText"/>
+            <keyword name="setTextBrush" id="QCtmColorLegendBlock::setTextBrush" ref="qctmcolorlegendblock.html#setTextBrush"/>
+            <keyword name="setTextColor" id="QCtmColorLegendBlock::setTextColor" ref="qctmcolorlegendblock.html#setTextColor"/>
+            <keyword name="setTextFont" id="QCtmColorLegendBlock::setTextFont" ref="qctmcolorlegendblock.html#setTextFont"/>
             <keyword name="setTextFormat" id="QCtmMessageBox::setTextFormat" ref="qctmmessagebox.html#setTextFormat"/>
             <keyword name="setTextInteractionFlags" id="QCtmMessageBox::setTextInteractionFlags" ref="qctmmessagebox.html#setTextInteractionFlags"/>
             <keyword name="setTextVisible" id="QCtmCircleProgressBar::setTextVisible" ref="qctmcircleprogressbar.html#setTextVisible"/>
@@ -1103,11 +1145,15 @@
             <keyword name="setUnits" id="QCtmDigitKeyboard::setUnits" ref="qctmdigitkeyboard.html#setUnits"/>
             <keyword name="setUpper" id="QCtmRangeSlider::setUpper" ref="qctmrangeslider.html#setUpper"/>
             <keyword name="setValue" id="QCtmCircleProgressBar::setValue" ref="qctmcircleprogressbar.html#setValue"/>
+            <keyword name="setValue" id="QCtmColorLegendBlock::setValue" ref="qctmcolorlegendblock.html#setValue"/>
             <keyword name="setValue" id="QCtmDigitKeyboard::setValue" ref="qctmdigitkeyboard.html#setValue"/>
             <keyword name="setValue" id="QCtmLongLongSpinBox::setValue" ref="qctmlonglongspinbox.html#setValue"/>
             <keyword name="setValue" id="QCtmRangeSlider::setValue" ref="qctmrangeslider.html#setValue"/>
             <keyword name="setValue" id="QCtmStageProgressBar::setValue" ref="qctmstageprogressbar.html#setValue"/>
             <keyword name="setValue" id="QCtmULongLongSpinBox::setValue" ref="qctmulonglongspinbox.html#setValue"/>
+            <keyword name="setValueBrush" id="QCtmColorLegendBlock::setValueBrush" ref="qctmcolorlegendblock.html#setValueBrush"/>
+            <keyword name="setValueColor" id="QCtmColorLegendBlock::setValueColor" ref="qctmcolorlegendblock.html#setValueColor"/>
+            <keyword name="setValueFont" id="QCtmColorLegendBlock::setValueFont" ref="qctmcolorlegendblock.html#setValueFont"/>
             <keyword name="setVerticalSpace" id="QCtmClassifyTreeView::setVerticalSpace" ref="qctmclassifytreeview.html#setVerticalSpace"/>
             <keyword name="setView" id="QCtmMessageTipButton::setView" ref="qctmmessagetipbutton.html#setView"/>
             <keyword name="setWarningIcon" id="QCtmLogModel::setWarningIcon" ref="qctmlogmodel.html#setWarningIcon"/>
@@ -1155,6 +1201,7 @@
             <keyword name="singleStep" id="QCtmULongLongSpinBox::singleStep" ref="qctmulonglongspinbox.html#singleStep"/>
             <keyword name="singleStep" id="QCtmULongLongSpinBox::singleStep" ref="qctmulonglongspinbox.html#singleStep-prop"/>
             <keyword name="sizeHint" id="QCtmCircleProgressBar::sizeHint" ref="qctmcircleprogressbar.html#sizeHint"/>
+            <keyword name="sizeHint" id="QCtmColorLegend::sizeHint" ref="qctmcolorlegend.html#sizeHint"/>
             <keyword name="sizeHint" id="QCtmDigitKeyboard::sizeHint" ref="qctmdigitkeyboard.html#sizeHint"/>
             <keyword name="sizeHint" id="QCtmIPAddressEdit::sizeHint" ref="qctmipaddressedit.html#sizeHint"/>
             <keyword name="sizeHint" id="QCtmNavigationBar::sizeHint" ref="qctmnavigationbar.html#sizeHint"/>
@@ -1189,6 +1236,7 @@
             <keyword name="stepType" id="QCtmLongLongSpinBox::stepType" ref="qctmlonglongspinbox.html#stepType-prop"/>
             <keyword name="stepType" id="QCtmULongLongSpinBox::stepType" ref="qctmulonglongspinbox.html#stepType"/>
             <keyword name="stepType" id="QCtmULongLongSpinBox::stepType" ref="qctmulonglongspinbox.html#stepType-prop"/>
+            <keyword name="stretch" id="QCtmColorLegendBlock::stretch" ref="qctmcolorlegendblock.html#stretch"/>
             <keyword name="stringList" id="QCtmMultiPageStringListModel::stringList" ref="qctmmultipagestringlistmodel.html#stringList"/>
             <keyword name="suffix" id="QCtmLongLongSpinBox::suffix" ref="qctmlonglongspinbox.html#suffix"/>
             <keyword name="suffix" id="QCtmLongLongSpinBox::suffix" ref="qctmlonglongspinbox.html#suffix-prop"/>
@@ -1198,11 +1246,16 @@
             <keyword name="text" id="QCtmCircleProgressBar::text" ref="qctmcircleprogressbar.html#text"/>
             <keyword name="text" id="QCtmCircleProgressBar::text" ref="qctmcircleprogressbar.html#text-prop"/>
             <keyword name="text" id="QCtmClassifyTreeItem::text" ref="qctmclassifytreeitem.html#text"/>
+            <keyword name="text" id="QCtmColorLegendBlock::text" ref="qctmcolorlegendblock.html#text"/>
             <keyword name="text" id="QCtmMessageBox::text" ref="qctmmessagebox.html#text"/>
             <keyword name="text" id="QCtmMessageBox::text" ref="qctmmessagebox.html#text-prop"/>
             <keyword name="text" id="QCtmSelectionButtonBox::text" ref="qctmselectionbuttonbox.html#text"/>
             <keyword name="text" id="QCtmStageProgressBar::text" ref="qctmstageprogressbar.html#text"/>
+            <keyword name="textBrush" id="QCtmColorLegendBlock::textBrush" ref="qctmcolorlegendblock.html#textBrush"/>
             <keyword name="textChanged" id="QCtmLongLongSpinBox::textChanged" ref="qctmlonglongspinbox.html#textChanged"/>
+            <keyword name="textChanged" id="QCtmULongLongSpinBox::textChanged" ref="qctmulonglongspinbox.html#textChanged"/>
+            <keyword name="textColor" id="QCtmColorLegendBlock::textColor" ref="qctmcolorlegendblock.html#textColor"/>
+            <keyword name="textFont" id="QCtmColorLegendBlock::textFont" ref="qctmcolorlegendblock.html#textFont"/>
             <keyword name="textFormat" id="QCtmMessageBox::textFormat" ref="qctmmessagebox.html#textFormat"/>
             <keyword name="textFormat" id="QCtmMessageBox::textFormat" ref="qctmmessagebox.html#textFormat-prop"/>
             <keyword name="textFromValue" id="QCtmLongLongSpinBox::textFromValue" ref="qctmlonglongspinbox.html#textFromValue"/>
@@ -1279,6 +1332,7 @@
             <keyword name="validate" id="QCtmULongLongSpinBox::validate" ref="qctmulonglongspinbox.html#validate"/>
             <keyword name="value" id="QCtmCircleProgressBar::value" ref="qctmcircleprogressbar.html#value"/>
             <keyword name="value" id="QCtmCircleProgressBar::value" ref="qctmcircleprogressbar.html#value-prop"/>
+            <keyword name="value" id="QCtmColorLegendBlock::value" ref="qctmcolorlegendblock.html#value"/>
             <keyword name="value" id="QCtmDigitKeyboard::value" ref="qctmdigitkeyboard.html#value"/>
             <keyword name="value" id="QCtmDigitKeyboard::value" ref="qctmdigitkeyboard.html#value-prop"/>
             <keyword name="value" id="QCtmLongLongSpinBox::value" ref="qctmlonglongspinbox.html#value"/>
@@ -1287,12 +1341,15 @@
             <keyword name="value" id="QCtmStageProgressBar::value" ref="qctmstageprogressbar.html#value-prop"/>
             <keyword name="value" id="QCtmULongLongSpinBox::value" ref="qctmulonglongspinbox.html#value"/>
             <keyword name="value" id="QCtmULongLongSpinBox::value" ref="qctmulonglongspinbox.html#value-prop"/>
+            <keyword name="valueBrush" id="QCtmColorLegendBlock::valueBrush" ref="qctmcolorlegendblock.html#valueBrush"/>
             <keyword name="valueChanged" id="QCtmCircleProgressBar::valueChanged" ref="qctmcircleprogressbar.html#value-prop"/>
             <keyword name="valueChanged" id="QCtmDigitKeyboard::valueChanged" ref="qctmdigitkeyboard.html#value-prop"/>
             <keyword name="valueChanged" id="QCtmLongLongSpinBox::valueChanged" ref="qctmlonglongspinbox.html#valueChanged"/>
             <keyword name="valueChanged" id="QCtmRangeSlider::valueChanged" ref="qctmrangeslider.html#valueChanged"/>
             <keyword name="valueChanged" id="QCtmStageProgressBar::valueChanged" ref="qctmstageprogressbar.html#valueChanged"/>
             <keyword name="valueChanged" id="QCtmULongLongSpinBox::valueChanged" ref="qctmulonglongspinbox.html#value-prop"/>
+            <keyword name="valueColor" id="QCtmColorLegendBlock::valueColor" ref="qctmcolorlegendblock.html#valueColor"/>
+            <keyword name="valueFont" id="QCtmColorLegendBlock::valueFont" ref="qctmcolorlegendblock.html#valueFont"/>
             <keyword name="valueFromText" id="QCtmLongLongSpinBox::valueFromText" ref="qctmlonglongspinbox.html#valueFromText"/>
             <keyword name="valueFromText" id="QCtmULongLongSpinBox::valueFromText" ref="qctmulonglongspinbox.html#valueFromText"/>
             <keyword name="verticalOffset" id="QCtmClassifyTreeView::verticalOffset" ref="qctmclassifytreeview.html#verticalOffset"/>
@@ -1326,6 +1383,8 @@
             <keyword name="~QCtmClassifyTreeItem" id="QCtmClassifyTreeItem::~QCtmClassifyTreeItem" ref="qctmclassifytreeitem.html#dtor.QCtmClassifyTreeItem"/>
             <keyword name="~QCtmClassifyTreeModel" id="QCtmClassifyTreeModel::~QCtmClassifyTreeModel" ref="qctmclassifytreemodel.html#dtor.QCtmClassifyTreeModel"/>
             <keyword name="~QCtmClassifyTreeView" id="QCtmClassifyTreeView::~QCtmClassifyTreeView" ref="qctmclassifytreeview.html#dtor.QCtmClassifyTreeView"/>
+            <keyword name="~QCtmColorLegend" id="QCtmColorLegend::~QCtmColorLegend" ref="qctmcolorlegend.html#dtor.QCtmColorLegend"/>
+            <keyword name="~QCtmColorLegendBlock" id="QCtmColorLegendBlock::~QCtmColorLegendBlock" ref="qctmcolorlegendblock.html#dtor.QCtmColorLegendBlock"/>
             <keyword name="~QCtmComboBox" id="QCtmComboBox::~QCtmComboBox" ref="qctmcombobox.html#dtor.QCtmComboBox"/>
             <keyword name="~QCtmDialog" id="QCtmDialog::~QCtmDialog" ref="qctmdialog.html#dtor.QCtmDialog"/>
             <keyword name="~QCtmDigitKeyboard" id="QCtmDigitKeyboard::~QCtmDigitKeyboard" ref="qctmdigitkeyboard.html#dtor.QCtmDigitKeyboard"/>
@@ -1376,9 +1435,6 @@
             <keyword name="~QCtmWindow" id="QCtmWindow::~QCtmWindow" ref="qctmwindow.html#dtor.QCtmWindow"/>
         </keywords>
         <files>
-            <file>images/&lt;examplename-class-hierarchy&gt;</file>
-            <file>images/&lt;examplename-screenshot&gt;</file>
-            <file>images/&lt;examplename-workflow-diagram&gt;</file>
             <file>images/QCtmClassifyTreeViewDetail.png</file>
             <file>images/QCtmDrawerWidgetDetail.png</file>
             <file>images/QCtmEditLabelDetail.png</file>
@@ -1435,6 +1491,10 @@
             <file>qctmclassifytreeview.html</file>
             <file>qctmcolor-members.html</file>
             <file>qctmcolor.html</file>
+            <file>qctmcolorlegend-members.html</file>
+            <file>qctmcolorlegend.html</file>
+            <file>qctmcolorlegendblock-members.html</file>
+            <file>qctmcolorlegendblock.html</file>
             <file>qctmcombobox-members.html</file>
             <file>qctmcombobox.html</file>
             <file>qctmdialog-members.html</file>
@@ -1538,7 +1598,6 @@
             <file>qctmwindow-members.html</file>
             <file>qctmwindow.html</file>
             <file>qcustomui-module.html</file>
-            <file>qcustomui-path-to-example-dir-example.html</file>
             <file>search-results.html</file>
             <file>style/offline-dark.css</file>
             <file>style/offline-simple.css</file>

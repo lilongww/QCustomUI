@@ -1,4 +1,4 @@
-﻿set(TARGET_NAME "QCustomUiDesignerPlugin")
+set(TARGET_NAME "QCustomUiDesignerPlugin")
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -6,11 +6,11 @@ set(CMAKE_AUTORCC ON)
 find_package(QT NAMES Qt6 Qt5 COMPONENTS Core REQUIRED)
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Core Gui Widgets UiPlugin Designer DesignerPrivate REQUIRED)
 
-file(GLOB HEADERS "*.h")
-file(GLOB SOURCES "*.cpp")
-file(GLOB RESOURCES *.qrc)
-file(GLOB UI *.ui)
-file(GLOB PROPERTY_EXTENSION "PropertyExtension/*.h" "PropertyExtension/*.cpp")
+file(GLOB HEADERS CONFIGURE_DEPENDS "*.h")
+file(GLOB SOURCES CONFIGURE_DEPENDS "*.cpp")
+file(GLOB RESOURCES CONFIGURE_DEPENDS *.qrc)
+file(GLOB UI CONFIGURE_DEPENDS *.ui)
+file(GLOB PROPERTY_EXTENSION CONFIGURE_DEPENDS "PropertyExtension/*.h" "PropertyExtension/*.cpp")
 
 source_group("Headers" FILES ${HEADERS})
 source_group("Sources" FILES ${SOURCES})

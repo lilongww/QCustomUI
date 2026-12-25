@@ -1,4 +1,4 @@
-﻿/*********************************************************************************
+/*********************************************************************************
 **                                                                              **
 **  Copyright (C) 2019-2026 LiLong                                              **
 **  This file is part of QCustomUi.                                             **
@@ -52,12 +52,17 @@ struct QCtmMultiPageButtonBox::Impl
 /*!
     \brief      构造函数 \a parent.
 */
-QCtmMultiPageButtonBox::QCtmMultiPageButtonBox(QWidget* parent) : QWidget(parent), m_impl(std::make_unique<Impl>()) { init(); }
+QCtmMultiPageButtonBox::QCtmMultiPageButtonBox(QWidget* parent) : QWidget(parent), m_impl(std::make_unique<Impl>())
+{
+    init();
+}
 
 /*!
     \brief      析构函数.
 */
-QCtmMultiPageButtonBox::~QCtmMultiPageButtonBox() {}
+QCtmMultiPageButtonBox::~QCtmMultiPageButtonBox()
+{
+}
 
 /*!
     \brief      设置数据来源 \a model.
@@ -88,7 +93,10 @@ void QCtmMultiPageButtonBox::setModel(QCtmAbstractMultiPageItemModel* model)
     \brief      返回数据源.
     \sa         setModel
 */
-QCtmAbstractMultiPageItemModel* QCtmMultiPageButtonBox::model() const { return m_impl->model; }
+QCtmAbstractMultiPageItemModel* QCtmMultiPageButtonBox::model() const
+{
+    return m_impl->model;
+}
 
 /*!
     \brief      设置页面按钮数量 \a buttonCount, 如果实际页面数量少于/设置的数量，则显示的页面按钮数量为实际数量，
@@ -108,19 +116,28 @@ void QCtmMultiPageButtonBox::setPageButtonCount(int buttonCount)
     \brief      返回页面按钮的设置数量.
     \sa         setPageButtonCount
 */
-int QCtmMultiPageButtonBox::pageButtonCount() const { return m_impl->pageButtonCount; }
+int QCtmMultiPageButtonBox::pageButtonCount() const
+{
+    return m_impl->pageButtonCount;
+}
 
 /*!
     \brief      返回上一页按钮的地址.
     \sa         nextButton
 */
-QPushButton* QCtmMultiPageButtonBox::prevButton() const { return m_impl->prev; }
+QPushButton* QCtmMultiPageButtonBox::prevButton() const
+{
+    return m_impl->prev;
+}
 
 /*!
     \brief      返回下一页按钮的地址.
     \sa         prevButton
 */
-QPushButton* QCtmMultiPageButtonBox::nextButton() const { return m_impl->next; }
+QPushButton* QCtmMultiPageButtonBox::nextButton() const
+{
+    return m_impl->next;
+}
 
 void QCtmMultiPageButtonBox::init()
 {
@@ -174,6 +191,9 @@ void QCtmMultiPageButtonBox::init()
             });
 }
 
+/*!
+    \internal      当数据源的页数发生变化时，更新页面按钮的显示状态.
+*/
 void QCtmMultiPageButtonBox::onPageCountChanged()
 {
     if (!m_impl->model)
@@ -220,6 +240,9 @@ void QCtmMultiPageButtonBox::onPageCountChanged()
     m_impl->total->setText(QString::number(m_impl->model->pageCount()));
 }
 
+/*!
+    \internal      当数据源的当前页发生变化时，更新页面按钮的显示状态.
+*/
 void QCtmMultiPageButtonBox::onCurrentPageChanged()
 {
     if (!m_impl->model)
@@ -250,12 +273,18 @@ void QCtmMultiPageButtonBox::onCurrentPageChanged()
     updateState();
 }
 
+/*!
+    \internal      当数据源被重置时，更新页面按钮的显示状态.
+*/
 void QCtmMultiPageButtonBox::onModelReset()
 {
     onPageCountChanged();
     onCurrentPageChanged();
 }
 
+/*!
+    \internal      更新上一页、下一页按钮的可用状态.
+*/
 void QCtmMultiPageButtonBox::updateState()
 {
     m_impl->next->setDisabled(m_impl->model && m_impl->model->currentPage() + 1 >= m_impl->model->pageCount());

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <!-- QCtmPathBrowser.cpp -->
   <meta name="description" content="路径浏览器.">
-  <title>QCtmPathBrowser Class | QCustomUi 1.24.0</title>
+  <meta name="keywords" content="class">
+  <title>QCtmPathBrowser Class | QCustomUi 1.25.0</title>
   <link rel="stylesheet" type="text/css" href="style/offline-simple.css" />
   <script type="text/javascript">
     document.getElementsByTagName("link").item(0).setAttribute("href", "style/offline.css");
@@ -26,10 +27,10 @@
     <div class="main-rounded">
         <div class="navigationbar">
         <ul>
-<li><a href="index.html">QCustomUi 1.24.0</a></li>
+<li><a href="index.html">QCustomUi 1.25.0</a></li>
 <li><a href="qcustomui-module.html" translate="no">QCustomUi</a></li>
 <li>QCtmPathBrowser</li>
-<li id="buildversion">QCustomUi 1.24.0 Reference Documentation</li>
+<li id="buildversion">QCustomUi 1.25.0 Reference Documentation</li>
     </ul>
     </div>
 </div>
@@ -42,6 +43,7 @@
 <ul>
 <li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
 <li class="level1"><a href="#protected-functions">Protected Functions</a></li>
 <li class="level1"><a href="#reimplemented-protected-functions">Reimplemented Protected Functions</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
@@ -74,6 +76,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmpathbrowser.html#setLineEdit" translate="no">setLineEdit</a></b>(QLineEdit *<i>editor</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmpathbrowser.html#setPath" translate="no">setPath</a></b>(QString <i>path</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmpathbrowser.html#setReadOnly" translate="no">setReadOnly</a></b>(bool <i>flag</i>)</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmpathbrowser.html#pathChanged" translate="no">pathChanged</a></b>(const QString &amp;<i>path</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmpathbrowser.html#pathClicked" translate="no">pathClicked</a></b>(const QString &amp;<i>path</i>)</td></tr>
 </table></div>
 <h2 id="protected-functions">Protected Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -170,6 +177,14 @@
 <div class="admonition note"><p><b>Note: </b>Getter function for property path. </p>
 </div><p><b>See also </b><a href="qctmpathbrowser.html#setPath" translate="no">setPath</a>.</p>
 <!-- @@@path -->
+<!-- $$$pathChanged[overload1]$$$pathChangedconstQString& -->
+<h3 class="fn" translate="no" id="pathChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> QCtmPathBrowser::<span class="name">pathChanged</span>(const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;<i>path</i>)</h3>
+<p>显示路径改变时发出该信号，参数 <i translate="no">path</i> 表示新的路径.</p>
+<!-- @@@pathChanged -->
+<!-- $$$pathClicked[overload1]$$$pathClickedconstQString& -->
+<h3 class="fn" translate="no" id="pathClicked"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> QCtmPathBrowser::<span class="name">pathClicked</span>(const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;<i>path</i>)</h3>
+<p>用户点击路径段时发出该信号，参数 <i translate="no">path</i> 表示对应的完整路径.</p>
+<!-- @@@pathClicked -->
 <!-- $$$readOnly -->
 <h3 class="fn" translate="no" id="readOnly"><span class="type">bool</span> QCtmPathBrowser::<span class="name">readOnly</span>() const</h3>
 <p>返回是否只读.</p>

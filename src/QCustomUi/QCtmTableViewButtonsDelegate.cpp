@@ -165,6 +165,11 @@ struct QCtmTableViewButtonsDelegate::Impl
 */
 
 /*!
+    \fn         void QCtmTableViewButtonsDelegate::buttonClicked(int button, const QModelIndex& index)
+    \brief      表格按钮被点击时发出该信号，参数 \a button 表示按钮索引，\a index 表示对应的模型索引.
+*/
+
+/*!
     \property     QCtmTableViewButtonsDelegate::uniformButtonSize
     \brief        按钮的大小是否统一，默认为 true.
     \sa           setUniformButtonSize

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- QCtmColorLegend.cpp -->
+  <meta name="description" content="用于显示一组颜色及其文本或数值信息的图例控件. 控件按照指定方向排列色块，并根据控件尺寸和各色块的拉伸比例分配空间.">
+  <meta name="keywords" content="class">
+  <title>QCtmColorLegend Class | QCustomUi 1.25.0</title>
+  <link rel="stylesheet" type="text/css" href="style/offline-simple.css" />
+  <script type="text/javascript">
+    document.getElementsByTagName("link").item(0).setAttribute("href", "style/offline.css");
+    // loading style sheet breaks anchors that were jumped to before
+    // so force jumping to anchor again
+    setTimeout(function() {
+        var anchor = location.hash;
+        // need to jump to different anchor first (e.g. none)
+        location.hash = "#";
+        setTimeout(function() {
+            location.hash = anchor;
+        }, 0);
+    }, 0);
+  </script>
+</head>
+<body>
+<div class="header" id="qtdocheader">
+    <div class="main">
+    <div class="main-rounded">
+        <div class="navigationbar">
+        <ul>
+<li><a href="index.html">QCustomUi 1.25.0</a></li>
+<li><a href="qcustomui-module.html" translate="no">QCustomUi</a></li>
+<li>QCtmColorLegend</li>
+<li id="buildversion">QCustomUi 1.25.0 Reference Documentation</li>
+    </ul>
+    </div>
+</div>
+<div class="content">
+<div class="line">
+<div class="content mainContent">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-protected-functions">Reimplemented Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">QCtmColorLegend Class</h1>
+<!-- $$$QCtmColorLegend-brief -->
+<p>用于显示一组颜色及其文本或数值信息的图例控件. 控件按照指定方向排列色块，并根据控件尺寸和各色块的拉伸比例分配空间. <a href="#details">More...</a></p>
+<!-- @@@QCtmColorLegend -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;QCtmColorLegend.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="https://doc.qt.io/qt/qwidget.html" translate="no">QWidget</a></td></tr>
+</table></div>
+<ul>
+<li><a href="qctmcolorlegend-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="properties">Properties</h2>
+<ul>
+<li class="fn" translate="no"><b><a href="qctmcolorlegend.html#orientation-prop" translate="no">orientation</a></b> : Qt::Orientation</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#QCtmColorLegend" translate="no">QCtmColorLegend</a></b>(Qt::Orientation <i>orientation</i>, QWidget *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#dtor.QCtmColorLegend" translate="no">~QCtmColorLegend</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#block" translate="no">block</a></b>(int <i>index</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#blockAt" translate="no">blockAt</a></b>(const QPoint &amp;<i>position</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#clear" translate="no">clear</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#count" translate="no">count</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#indexOf" translate="no">indexOf</a></b>(QCtmColorLegendBlock *<i>block</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a></b>(int <i>index</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Qt::Orientation </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#orientation" translate="no">orientation</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a></b>(QCtmColorLegendBlock *<i>block</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#setOrientation" translate="no">setOrientation</a></b>(Qt::Orientation <i>orientation</i>)</td></tr>
+</table></div>
+<h2 id="reimplemented-protected-functions">Reimplemented Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QSize </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#minimumSizeHint" translate="no">minimumSizeHint</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#paintEvent" translate="no">paintEvent</a></b>(QPaintEvent *) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QSize </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#sizeHint" translate="no">sizeHint</a></b>() const override</td></tr>
+</table></div>
+<!-- $$$QCtmColorLegend-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+</div>
+<p><b>See also </b><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a>.</p>
+<!-- @@@QCtmColorLegend -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<!-- $$$orientation-prop$$$orientation$$$setOrientationQt::Orientation -->
+<h3 class="fn" translate="no" id="orientation-prop"><span class="name">orientation</span> : <span class="type"><a href="https://doc.qt.io/qt/qt.html#Orientation-enum" translate="no">Qt::Orientation</a></span></h3>
+<p>获取或设置色块排列方向，默认为 <a href="https://doc.qt.io/qt/qt.html#Orientation-enum" translate="no">Qt::Horizontal</a>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> Qt::Orientation </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="qctmcolorlegend.html#orientation" translate="no">orientation</a></b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="qctmcolorlegend.html#setOrientation" translate="no">setOrientation</a></b></span>(Qt::Orientation <i>orientation</i>)</td></tr>
+</table></div>
+<p><b>See also </b><a href="qctmcolorlegend.html#setOrientation" translate="no">setOrientation</a> and <a href="qctmcolorlegend.html#orientation" translate="no">orientation</a>.</p>
+<!-- @@@orientation -->
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$QCtmColorLegend[overload1]$$$QCtmColorLegendQt::OrientationQWidget* -->
+<h3 class="fn" translate="no" id="QCtmColorLegend"><code class="details extra" translate="no">[explicit]</code> QCtmColorLegend::<span class="name">QCtmColorLegend</span>(<span class="type"><a href="https://doc.qt.io/qt/qt.html#Orientation-enum" translate="no">Qt::Orientation</a></span> <i>orientation</i>, <span class="type"><a href="https://doc.qt.io/qt/qwidget.html" translate="no">QWidget</a></span> *<i>parent</i> = nullptr)</h3>
+<p>构造排列方向为 <i translate="no">orientation</i> 父窗口为 <i translate="no">parent</i> 的颜色图例.</p>
+<!-- @@@QCtmColorLegend -->
+<!-- $$$~QCtmColorLegend[overload1]$$$~QCtmColorLegend -->
+<h3 class="fn" translate="no" id="dtor.QCtmColorLegend"><code class="details extra" translate="no">[virtual noexcept]</code> QCtmColorLegend::<span class="name">~QCtmColorLegend</span>()</h3>
+<p>销毁颜色图例及其持有的所有色块.</p>
+<!-- @@@~QCtmColorLegend -->
+<!-- $$$addBlock[overload1]$$$addBlock -->
+<h3 class="fn" translate="no" id="addBlock"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">addBlock</span>()</h3>
+<p>在末尾添加并返回一个色块.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a> and <a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
+<!-- @@@addBlock -->
+<!-- $$$block[overload1]$$$blockint -->
+<h3 class="fn" translate="no" id="block"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">block</span>(<span class="type">int</span> <i>index</i>) const</h3>
+<p>返回第 <i translate="no">index</i> 个色块，索引无效时返回 nullptr.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#indexOf" translate="no">indexOf</a> and <a href="qctmcolorlegend.html#blockAt" translate="no">blockAt</a>.</p>
+<!-- @@@block -->
+<!-- $$$blockAt[overload1]$$$blockAtconstQPoint& -->
+<h3 class="fn" translate="no" id="blockAt"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">blockAt</span>(const <span class="type"><a href="https://doc.qt.io/qt/qpoint.html" translate="no">QPoint</a></span> &amp;<i>position</i>) const</h3>
+<p>返回控件内像素坐标 <i translate="no">position</i> 所在的色块，未命中时返回 nullptr.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#block" translate="no">block</a>.</p>
+<!-- @@@blockAt -->
+<!-- $$$clear[overload1]$$$clear -->
+<h3 class="fn" translate="no" id="clear"><span class="type">void</span> QCtmColorLegend::<span class="name">clear</span>()</h3>
+<p>清空所有色块.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
+<!-- @@@clear -->
+<!-- $$$count[overload1]$$$count -->
+<h3 class="fn" translate="no" id="count"><span class="type">int</span> QCtmColorLegend::<span class="name">count</span>() const</h3>
+<p>返回色块数量.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#block" translate="no">block</a>, <a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a>, and <a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a>.</p>
+<!-- @@@count -->
+<!-- $$$indexOf[overload1]$$$indexOfQCtmColorLegendBlock* -->
+<h3 class="fn" translate="no" id="indexOf"><span class="type">int</span> QCtmColorLegend::<span class="name">indexOf</span>(<span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *<i>block</i>) const</h3>
+<p>返回色块 <i translate="no">block</i> 的序号，不存在时返回 -1.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#block" translate="no">block</a>.</p>
+<!-- @@@indexOf -->
+<!-- $$$insertBlock[overload1]$$$insertBlockint -->
+<h3 class="fn" translate="no" id="insertBlock"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">insertBlock</span>(<span class="type">int</span> <i>index</i>)</h3>
+<p>在 <i translate="no">index</i> 位置插入并返回一个色块. 索引小于零时插入到开头，索引大于色块数量时插入到末尾.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a> and <a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
+<!-- @@@insertBlock -->
+<!-- $$$minimumSizeHint[overload1]$$$minimumSizeHint -->
+<h3 class="fn" translate="no" id="minimumSizeHint"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type"><a href="https://doc.qt.io/qt/qsize.html" translate="no">QSize</a></span> QCtmColorLegend::<span class="name">minimumSizeHint</span>() const</h3>
+<p>Reimplements an access function for property: <a href="https://doc.qt.io/qt/qwidget.html#minimumSizeHint-prop" translate="no">QWidget::minimumSizeHint</a>.</p>
+<p>返回满足色块内容所需的最小尺寸.</p>
+<!-- @@@minimumSizeHint -->
+<!-- $$$orientation -->
+<h3 class="fn" translate="no" id="orientation"><span class="type"><a href="https://doc.qt.io/qt/qt.html#Orientation-enum" translate="no">Qt::Orientation</a></span> QCtmColorLegend::<span class="name">orientation</span>() const</h3>
+<p>返回色块排列方向.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property orientation. </p>
+</div><p><b>See also </b><a href="qctmcolorlegend.html#setOrientation" translate="no">setOrientation</a>.</p>
+<!-- @@@orientation -->
+<!-- $$$paintEvent[overload1]$$$paintEventQPaintEvent* -->
+<h3 class="fn" translate="no" id="paintEvent"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type">void</span> QCtmColorLegend::<span class="name">paintEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qpaintevent.html" translate="no">QPaintEvent</a></span> *)</h3>
+<p>Reimplements: <a href="https://doc.qt.io/qt/qwidget.html#paintEvent" translate="no">QWidget::paintEvent</a>(QPaintEvent *event).</p>
+<!-- @@@paintEvent -->
+<!-- $$$removeBlock[overload1]$$$removeBlockQCtmColorLegendBlock* -->
+<h3 class="fn" translate="no" id="removeBlock"><span class="type">void</span> QCtmColorLegend::<span class="name">removeBlock</span>(<span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *<i>block</i>)</h3>
+<p>移除色块 <i translate="no">block</i>.</p>
+<p><b>See also </b><a href="qctmcolorlegend.html#clear" translate="no">clear</a>, <a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a>, and <a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a>.</p>
+<!-- @@@removeBlock -->
+<!-- $$$setOrientation -->
+<h3 class="fn" translate="no" id="setOrientation"><span class="type">void</span> QCtmColorLegend::<span class="name">setOrientation</span>(<span class="type"><a href="https://doc.qt.io/qt/qt.html#Orientation-enum" translate="no">Qt::Orientation</a></span> <i>orientation</i>)</h3>
+<p>设置色块排列方向为 <i translate="no">orientation</i>.</p>
+<div class="admonition note"><p><b>Note: </b>Setter function for property <a href="qctmcolorlegend.html#orientation" translate="no">orientation</a>. </p>
+</div><p><b>See also </b><a href="qctmcolorlegend.html#orientation" translate="no">orientation</a>.</p>
+<!-- @@@setOrientation -->
+<!-- $$$sizeHint[overload1]$$$sizeHint -->
+<h3 class="fn" translate="no" id="sizeHint"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type"><a href="https://doc.qt.io/qt/qsize.html" translate="no">QSize</a></span> QCtmColorLegend::<span class="name">sizeHint</span>() const</h3>
+<p>Reimplements an access function for property: <a href="https://doc.qt.io/qt/qwidget.html#sizeHint-prop" translate="no">QWidget::sizeHint</a>.</p>
+<p>返回颜色图例的推荐尺寸.</p>
+<!-- @@@sizeHint -->
+</div>
+        </div>
+       </div>
+   </div>
+   </div>
+</div>
+<div class="footer">
+   <p>
+   <acronym title="Copyright">&copy;</acronym> QCustomUi
+   Documentation contributions included herein are the copyrights of
+   their respective owners.<br/>    The documentation provided herein is licensed under the terms of the    <a href="http://www.gnu.org/licenses/fdl.html">GNU Free Documentation    License version 1.3</a> as published by the Free Software Foundation.<br/> </div>
+</body>
+</html>

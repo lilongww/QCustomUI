@@ -62,6 +62,16 @@ struct QCtmPathBrowser::Impl
 */
 
 /*!
+    \fn         void QCtmPathBrowser::pathChanged(const QString& path)
+    \brief      显示路径改变时发出该信号，参数 \a path 表示新的路径.
+*/
+
+/*!
+    \fn         void QCtmPathBrowser::pathClicked(const QString& path)
+    \brief      用户点击路径段时发出该信号，参数 \a path 表示对应的完整路径.
+*/
+
+/*!
     \brief      构造函数 \a parent.
 */
 QCtmPathBrowser::QCtmPathBrowser(QWidget* parent /*= nullptr*/) : QWidget(parent), m_impl(std::make_unique<Impl>())
