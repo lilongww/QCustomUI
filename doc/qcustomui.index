@@ -511,7 +511,10 @@
             </enum>
         </class>
         <class name="QCtmColorLegend" href="qctmcolorlegend.html" status="active" access="public" location="QCtmColorLegend.h" documented="true" groups="QCustomUi" includefile="QCtmColorLegend.h" bases="QWidget" module="QCustomUi" brief="用于显示一组颜色及其文本或数值信息的图例控件. 控件按照指定方向排列色块，并根据控件尺寸和各色块的拉伸比例分配空间">
-            <function name="QCtmColorLegend" fullname="QCtmColorLegend::QCtmColorLegend" href="qctmcolorlegend.html#QCtmColorLegend" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="constructor" explicit="true" brief="构造排列方向为 orientation 父窗口为 parent 的颜色图例" signature="QCtmColorLegend(Qt::Orientation orientation, QWidget *parent)">
+            <function name="QCtmColorLegend" fullname="QCtmColorLegend::QCtmColorLegend" href="qctmcolorlegend.html#QCtmColorLegend" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="constructor" explicit="true" brief="构造水平排列且父窗口为 parent 的颜色图例" signature="QCtmColorLegend(QWidget *parent)">
+                <parameter type="QWidget *" name="parent" default="nullptr"/>
+            </function>
+            <function name="QCtmColorLegend" fullname="QCtmColorLegend::QCtmColorLegend" href="qctmcolorlegend.html#QCtmColorLegend-1" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="constructor" explicit="true" overload="true" overload-number="1" brief="构造排列方向为 orientation 父窗口为 parent 的颜色图例" signature="QCtmColorLegend(Qt::Orientation orientation, QWidget *parent)">
                 <parameter type="Qt::Orientation" name="orientation" default=""/>
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>

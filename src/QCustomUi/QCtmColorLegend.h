@@ -38,6 +38,7 @@ class QCUSTOMUI_EXPORT QCtmColorLegend : public QWidget
     Q_OBJECT
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation)
 public:
+    explicit QCtmColorLegend(QWidget* parent = nullptr);
     explicit QCtmColorLegend(Qt::Orientation orientation, QWidget* parent = nullptr);
     ~QCtmColorLegend();
     void clear();

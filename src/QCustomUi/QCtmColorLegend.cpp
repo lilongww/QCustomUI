@@ -117,6 +117,9 @@ struct QCtmColorLegend::Impl
     \sa         QCtmColorLegend
 */
 
+/*! \brief      构造水平排列且父窗口为 \a parent 的颜色图例. */
+QCtmColorLegend::QCtmColorLegend(QWidget* parent) : QCtmColorLegend(Qt::Horizontal, parent) {}
+
 /*!
     \brief      构造排列方向为 \a orientation 父窗口为 \a parent 的颜色图例.
 */
