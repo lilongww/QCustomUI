@@ -36,6 +36,8 @@ struct QCtmColorLegendBlock::Impl
 {
     QString text;
     std::optional<double> value;
+    QString valuePrefix;
+    QString valueSuffix;
     QColor textColor { Qt::black };
     QBrush textBrush { Qt::black };
     QFont textFont;
@@ -52,10 +54,10 @@ struct QCtmColorLegendBlock::Impl
     QPen borderLeft { Qt::NoPen };
     QPen borderRight { Qt::NoPen };
     std::function<void()> update;
+    QMetaObject::Connection destroyedConnection;
 
-    QSizeF minimumSize(const QFont& defaultFont, Qt::Orientation orientation) const
+    QSizeF minimumSize(const QFont& defaultFont, Qt::Orientation orientation, const QString& valueText) const
     {
-        const auto valueText = value ? QString::number(*value, 'f', decimal) : QString();
         const QFontMetricsF textMetrics(hasTextFont ? textFont : defaultFont);
         const QFontMetricsF valueMetrics(hasValueFont ? valueFont : defaultFont);
         const auto width    = std::max(textMetrics.horizontalAdvance(text), valueMetrics.horizontalAdvance(valueText));
@@ -87,7 +89,7 @@ struct QCtmColorLegendBlock::Impl
 struct QCtmColorLegend::Impl
 {
     Qt::Orientation orientation { Qt::Horizontal };
-    std::vector<std::unique_ptr<QCtmColorLegendBlock>> blocks;
+    std::vector<QCtmColorLegendBlock*> blocks;
 };
 
 /*!
@@ -111,6 +113,7 @@ struct QCtmColorLegend::Impl
     \class      QCtmColorLegendBlock
     \brief      表示 QCtmColorLegend 中的一个颜色图例色块.
                 色块可设置背景、文本、数值及其字体、画刷和边框；色块由 QCtmColorLegend 管理.
+    \inherits   QObject
     \ingroup    QCustomUi
     \inmodule   QCustomUi
     \inheaderfile QCtmColorLegend.h
@@ -130,14 +133,26 @@ QCtmColorLegend::QCtmColorLegend(Qt::Orientation orientation, QWidget* parent) :
 }
 
 /*! \brief      销毁颜色图例及其持有的所有色块. */
-QCtmColorLegend::~QCtmColorLegend() = default;
+QCtmColorLegend::~QCtmColorLegend()
+{
+    for (auto* block : m_impl->blocks)
+    {
+        QObject::disconnect(block->m_impl->destroyedConnection);
+        delete block;
+    }
+}
 
 /*!
-    \brief      清空所有色块.
+    \brief      清空并销毁所有色块.
     \sa         removeBlock
 */
 void QCtmColorLegend::clear()
 {
+    for (auto* block : m_impl->blocks)
+    {
+        QObject::disconnect(block->m_impl->destroyedConnection);
+        delete block;
+    }
     m_impl->blocks.clear();
     updateGeometry();
     update();
@@ -162,7 +177,7 @@ int QCtmColorLegend::indexOf(QCtmColorLegendBlock* block) const
                                  m_impl->blocks.cend(),
                                  [block](const auto& item)
                                  {
-                                     return item.get() == block;
+                                      return item == block;
                                  });
     return it == m_impl->blocks.cend() ? -1 : static_cast<int>(std::distance(m_impl->blocks.cbegin(), it));
 }
@@ -175,7 +190,7 @@ QCtmColorLegendBlock* QCtmColorLegend::block(int index) const
 {
     if (index < 0 || index >= count())
         return nullptr;
-    return m_impl->blocks[static_cast<std::size_t>(index)].get();
+    return m_impl->blocks[static_cast<std::size_t>(index)];
 }
 
 /*!
@@ -197,8 +212,9 @@ QCtmColorLegendBlock* QCtmColorLegend::blockAt(const QPoint& position) const
     qreal totalStretch  = 0;
     for (std::size_t index = 0; index < count; ++index)
     {
-        const auto& block  = *m_impl->blocks[index]->m_impl;
-        const auto minimum = block.minimumSize(font(), m_impl->orientation);
+        const auto& blockObject = *m_impl->blocks[index];
+        const auto& block       = *blockObject.m_impl;
+        const auto minimum      = block.minimumSize(font(), m_impl->orientation, blockObject.formattedValue());
         extents[index]     = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
         minimumExtent += extents[index];
         totalStretch += std::max(0, block.stretch);
@@ -219,14 +235,14 @@ QCtmColorLegendBlock* QCtmColorLegend::blockAt(const QPoint& position) const
     for (std::size_t index = 0; index < count; ++index)
     {
         if (coordinate >= start && (coordinate < start + extents[index] || index + 1 == count))
-            return m_impl->blocks[index].get();
+            return m_impl->blocks[index];
         start += extents[index];
     }
     return nullptr;
 }
 
 /*!
-    \brief      移除色块 \a block.
+    \brief      移除并销毁色块 \a block.
     \sa         clear, addBlock, insertBlock
 */
 void QCtmColorLegend::removeBlock(QCtmColorLegendBlock* block)
@@ -235,43 +251,62 @@ void QCtmColorLegend::removeBlock(QCtmColorLegendBlock* block)
                                  m_impl->blocks.end(),
                                  [block](const auto& item)
                                  {
-                                     return item.get() == block;
+                                      return item == block;
                                  });
     if (it == m_impl->blocks.end())
         return;
+    QObject::disconnect(block->m_impl->destroyedConnection);
     m_impl->blocks.erase(it);
+    delete block;
     updateGeometry();
     update();
 }
 
 /*!
-    \brief      在 \a index 位置插入并返回一个色块.
+    \brief      在 \a index 位置插入由调用者创建的色块 \a block.
                 索引小于零时插入到开头，索引大于色块数量时插入到末尾.
+                成功插入后，色块由当前图例管理；空指针、重复色块或由其他图例管理的色块会被忽略.
     \sa         addBlock, removeBlock
 */
-QCtmColorLegendBlock* QCtmColorLegend::insertBlock(int index)
+void QCtmColorLegend::insertBlock(int index, QCtmColorLegendBlock* block)
 {
-    auto block                   = std::make_unique<QCtmColorLegendBlock>();
-    auto blockPointer            = block.get();
-    blockPointer->m_impl->update = [this]
+    if (!block || indexOf(block) >= 0)
+        return;
+
+    if (auto* owner = qobject_cast<QCtmColorLegend*>(block->parent()); owner && owner != this)
+        return;
+
+    block->setParent(this);
+    block->m_impl->update = [this]
     {
         updateGeometry();
         update();
     };
     const auto position = std::clamp(index, 0, count());
-    m_impl->blocks.insert(m_impl->blocks.begin() + position, std::move(block));
+    m_impl->blocks.insert(m_impl->blocks.begin() + position, block);
+    block->m_impl->destroyedConnection = QObject::connect(block,
+                                                          &QObject::destroyed,
+                                                          this,
+                                                          [this, block]
+                                                          {
+                                                              const auto it = std::find(m_impl->blocks.begin(), m_impl->blocks.end(), block);
+                                                              if (it == m_impl->blocks.end())
+                                                                  return;
+                                                              m_impl->blocks.erase(it);
+                                                              updateGeometry();
+                                                              update();
+                                                          });
     updateGeometry();
     update();
-    return blockPointer;
 }
 
 /*!
-    \brief      在末尾添加并返回一个色块.
+    \brief      在末尾添加由调用者创建的色块 \a block.
     \sa         insertBlock, removeBlock
 */
-QCtmColorLegendBlock* QCtmColorLegend::addBlock()
+void QCtmColorLegend::addBlock(QCtmColorLegendBlock* block)
 {
-    return insertBlock(count());
+    insertBlock(count(), block);
 }
 
 /*!
@@ -315,8 +350,9 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
     qreal totalStretch  = 0;
     for (std::size_t index = 0; index < count; ++index)
     {
-        const auto& block  = *m_impl->blocks[index]->m_impl;
-        const auto minimum = block.minimumSize(font(), m_impl->orientation);
+        const auto& blockObject = *m_impl->blocks[index];
+        const auto& block       = *blockObject.m_impl;
+        const auto minimum      = block.minimumSize(font(), m_impl->orientation, blockObject.formattedValue());
         extents[index]     = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
         minimumExtent += extents[index];
         totalStretch += std::max(0, block.stretch);
@@ -337,7 +373,8 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
     qreal position = m_impl->orientation == Qt::Horizontal ? area.left() : area.top();
     for (std::size_t index = 0; index < count; ++index)
     {
-        const auto& block = *m_impl->blocks[index]->m_impl;
+        const auto& blockObject = *m_impl->blocks[index];
+        const auto& block       = *blockObject.m_impl;
         const auto rect   = m_impl->orientation == Qt::Horizontal ? QRectF(position, area.top(), extents[index], area.height())
                                                                   : QRectF(area.left(), position, area.width(), extents[index]);
         position += extents[index];
@@ -371,7 +408,7 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
                 valueOption.setAlignment(Qt::AlignHCenter | Qt::AlignTop);
                 painter.setFont(block.hasValueFont ? block.valueFont : font());
                 painter.setPen(QPen(block.valueBrush, 1));
-                painter.drawText(valueRect, QString::number(*block.value, 'f', block.decimal), valueOption);
+                painter.drawText(valueRect, blockObject.formattedValue(), valueOption);
             }
             if (!block.text.isEmpty())
             {
@@ -388,7 +425,7 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
                 {
                     painter.setFont(block.hasValueFont ? block.valueFont : font());
                     painter.setPen(QPen(block.valueBrush, 1));
-                    painter.drawText(textRect, QString::number(*block.value, 'f', block.decimal), textOption);
+                    painter.drawText(textRect, blockObject.formattedValue(), textOption);
                 }
             }
             else if (!block.value)
@@ -406,7 +443,7 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
                 painter.setFont(block.hasValueFont ? block.valueFont : font());
                 painter.setPen(QPen(block.valueBrush, 1));
                 painter.drawText(QRectF(textRect.left(), textRect.top() + halfHeight, textRect.width(), halfHeight),
-                                 QString::number(*block.value, 'f', block.decimal),
+                                 blockObject.formattedValue(),
                                  textOption);
             }
         }
@@ -436,7 +473,7 @@ QSize QCtmColorLegend::minimumSizeHint() const
     QSizeF minimumSize;
     for (const auto& block : m_impl->blocks)
     {
-        const auto blockSize = block->m_impl->minimumSize(font(), m_impl->orientation);
+        const auto blockSize = block->m_impl->minimumSize(font(), m_impl->orientation, block->formattedValue());
         if (m_impl->orientation == Qt::Horizontal)
         {
             minimumSize.rwidth() += blockSize.width();
@@ -456,13 +493,30 @@ QSize QCtmColorLegend::minimumSizeHint() const
     return QSize(static_cast<int>(std::ceil(width)), static_cast<int>(std::ceil(height)));
 }
 
-/*! \brief      构造一个默认配置的颜色图例色块. */
-QCtmColorLegendBlock::QCtmColorLegendBlock() : m_impl(std::make_unique<Impl>())
+/*! \brief      构造默认配置且父对象为 \a parent 的颜色图例色块. */
+QCtmColorLegendBlock::QCtmColorLegendBlock(QObject* parent) : QObject(parent), m_impl(std::make_unique<Impl>())
 {
 }
 
 /*! \brief      销毁颜色图例色块. */
 QCtmColorLegendBlock::~QCtmColorLegendBlock() = default;
+
+/*!
+    \brief      将数值 \a value 转换为文本.
+                子类可以重写此函数以自定义数值显示格式.
+    \sa         setDecimal, decimal
+*/
+QString QCtmColorLegendBlock::textFromValue(double value) const
+{
+    return QString::number(value, 'f', m_impl->decimal);
+}
+
+QString QCtmColorLegendBlock::formattedValue() const
+{
+    if (!m_impl->value)
+        return {};
+    return m_impl->valuePrefix + textFromValue(*m_impl->value) + m_impl->valueSuffix;
+}
 
 /*!
     \brief      设置色块要显示的文本 \a text.
@@ -514,6 +568,46 @@ QCtmColorLegendBlock& QCtmColorLegendBlock::clearValue()
 std::optional<double> QCtmColorLegendBlock::value() const
 {
     return m_impl->value;
+}
+
+/*!
+    \brief      设置色块数值的前缀为 \a prefix.
+                该函数返回当前色块，以便链式调用.
+    \sa         valuePrefix, setValueSuffix
+*/
+QCtmColorLegendBlock& QCtmColorLegendBlock::setValuePrefix(const QString& prefix)
+{
+    m_impl->valuePrefix = prefix;
+    m_impl->changed();
+    return *this;
+}
+
+/*! \brief      返回色块数值的前缀.
+    \sa         setValuePrefix
+*/
+const QString& QCtmColorLegendBlock::valuePrefix() const
+{
+    return m_impl->valuePrefix;
+}
+
+/*!
+    \brief      设置色块数值的后缀为 \a suffix.
+                该函数返回当前色块，以便链式调用.
+    \sa         valueSuffix, setValuePrefix
+*/
+QCtmColorLegendBlock& QCtmColorLegendBlock::setValueSuffix(const QString& suffix)
+{
+    m_impl->valueSuffix = suffix;
+    m_impl->changed();
+    return *this;
+}
+
+/*! \brief      返回色块数值的后缀.
+    \sa         setValueSuffix
+*/
+const QString& QCtmColorLegendBlock::valueSuffix() const
+{
+    return m_impl->valueSuffix;
 }
 
 /*!

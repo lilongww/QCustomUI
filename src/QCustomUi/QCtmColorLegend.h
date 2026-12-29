@@ -27,6 +27,7 @@
 #include <QBrush>
 #include <QColor>
 #include <QFont>
+#include <QObject>
 #include <QPen>
 #include <QPoint>
 #include <QString>
@@ -47,8 +48,8 @@ public:
     QCtmColorLegendBlock* block(int index) const;
     QCtmColorLegendBlock* blockAt(const QPoint& position) const;
     void removeBlock(QCtmColorLegendBlock* block);
-    QCtmColorLegendBlock* insertBlock(int index);
-    QCtmColorLegendBlock* addBlock();
+    void insertBlock(int index, QCtmColorLegendBlock* block);
+    void addBlock(QCtmColorLegendBlock* block);
     void setOrientation(Qt::Orientation orientation);
     Qt::Orientation orientation() const;
 
@@ -62,17 +63,22 @@ private:
     std::unique_ptr<Impl> m_impl;
 };
 
-class QCUSTOMUI_EXPORT QCtmColorLegendBlock
+class QCUSTOMUI_EXPORT QCtmColorLegendBlock : public QObject
 {
+    Q_OBJECT
 public:
-    QCtmColorLegendBlock();
-    ~QCtmColorLegendBlock();
+    explicit QCtmColorLegendBlock(QObject* parent = nullptr);
+    ~QCtmColorLegendBlock() override;
 
     QCtmColorLegendBlock& setText(const QString& text);
     const QString& text() const;
     QCtmColorLegendBlock& setValue(double value);
     QCtmColorLegendBlock& clearValue();
     std::optional<double> value() const;
+    QCtmColorLegendBlock& setValuePrefix(const QString& prefix);
+    const QString& valuePrefix() const;
+    QCtmColorLegendBlock& setValueSuffix(const QString& suffix);
+    const QString& valueSuffix() const;
     QCtmColorLegendBlock& setTextColor(const QColor& color);
     const QColor& textColor() const;
     QCtmColorLegendBlock& setTextBrush(const QBrush& brush);
@@ -100,8 +106,12 @@ public:
     QCtmColorLegendBlock& setBorderRight(const QPen& pen);
     const QPen& borderRight() const;
 
+protected:
+    virtual QString textFromValue(double value) const;
+
 private:
     friend class QCtmColorLegend;
+    QString formattedValue() const;
     struct Impl;
     std::unique_ptr<Impl> m_impl;
 };
