@@ -23,8 +23,7 @@ void ColorLegendExample::init()
 
     const QPen border(QColor(255, 255, 255, 180), 1);
     const auto addBlock = [&border](QCtmColorLegend* legend, const QString& text, double value, const QColor& color) {
-        auto* block = new QCtmColorLegendBlock;
-        legend->addBlock(block);
+        auto* block = legend->addBlock();
         block->setText(text)
             .setValue(value)
             .setDecimal(1)
@@ -58,8 +57,7 @@ void ColorLegendExample::init()
     const QPen sideBorder(QColor(255, 255, 255, 220), 1);
     for (std::size_t i = 0; i < values.size(); ++i)
     {
-        auto* block = new QCtmColorLegendBlock;
-        scale->addBlock(block);
+        auto* block = scale->insertBlock(static_cast<int>(i));
         block->setValue(values[i])
             .setDecimal(i == 8 ? 1 : 2)
             .setStretch(i == values.size() - 1 ? 2 : 1)

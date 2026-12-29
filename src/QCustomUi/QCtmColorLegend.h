@@ -50,6 +50,10 @@ public:
     void removeBlock(QCtmColorLegendBlock* block);
     void insertBlock(int index, QCtmColorLegendBlock* block);
     void addBlock(QCtmColorLegendBlock* block);
+    template<typename T = QCtmColorLegendBlock>
+    T* insertBlock(int index);
+    template<typename T = QCtmColorLegendBlock>
+    T* addBlock();
     void setOrientation(Qt::Orientation orientation);
     Qt::Orientation orientation() const;
 
@@ -115,3 +119,19 @@ private:
     struct Impl;
     std::unique_ptr<Impl> m_impl;
 };
+
+template<typename T>
+T* QCtmColorLegend::insertBlock(int index)
+{
+    auto* block = new T;
+    insertBlock(index, block);
+    return block;
+}
+
+template<typename T>
+T* QCtmColorLegend::addBlock()
+{
+    auto* block = new T;
+    addBlock(block);
+    return block;
+}

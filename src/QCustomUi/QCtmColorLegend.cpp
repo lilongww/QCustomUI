@@ -301,6 +301,12 @@ void QCtmColorLegend::insertBlock(int index, QCtmColorLegendBlock* block)
 }
 
 /*!
+    \fn         template<typename T> T* QCtmColorLegend::insertBlock(int index)
+    \brief      创建类型为 \c T 的色块并插入指定位置，返回新色块指针.
+                \c T 必须是可默认构造的 QCtmColorLegendBlock 子类.
+*/
+
+/*!
     \brief      在末尾添加由调用者创建的色块 \a block.
     \sa         insertBlock, removeBlock
 */
@@ -308,6 +314,12 @@ void QCtmColorLegend::addBlock(QCtmColorLegendBlock* block)
 {
     insertBlock(count(), block);
 }
+
+/*!
+    \fn         template<typename T> T* QCtmColorLegend::addBlock()
+    \brief      创建类型为 \c T 的色块并添加到末尾，返回新色块指针.
+                \c T 必须是可默认构造的 QCtmColorLegendBlock 子类.
+*/
 
 /*!
     \brief      设置色块排列方向为 \a orientation.
