@@ -42,6 +42,7 @@
 <h3 id="toc">Contents</h3>
 <ul>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
 </div>
@@ -52,14 +53,15 @@
 <!-- @@@QCtmColorLegendBlock -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;QCtmColorLegend.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="https://doc.qt.io/qt/qobject.html" translate="no">QObject</a></td></tr>
 </table></div>
 <ul>
 <li><a href="qctmcolorlegendblock-members.html">List of all members, including inherited members</a></li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#QCtmColorLegendBlock" translate="no">QCtmColorLegendBlock</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#dtor.QCtmColorLegendBlock" translate="no">~QCtmColorLegendBlock</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#QCtmColorLegendBlock" translate="no">QCtmColorLegendBlock</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#dtor.QCtmColorLegendBlock" translate="no">~QCtmColorLegendBlock</a></b>() override</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QPen &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#borderBottom" translate="no">borderBottom</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QPen &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#borderLeft" translate="no">borderLeft</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QPen &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#borderRight" translate="no">borderRight</a></b>() const</td></tr>
@@ -82,6 +84,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#setValueBrush" translate="no">setValueBrush</a></b>(const QBrush &amp;<i>brush</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#setValueColor" translate="no">setValueColor</a></b>(const QColor &amp;<i>color</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#setValueFont" translate="no">setValueFont</a></b>(const QFont &amp;<i>font</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#setValuePrefix" translate="no">setValuePrefix</a></b>(const QString &amp;<i>prefix</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#setValueSuffix" translate="no">setValueSuffix</a></b>(const QString &amp;<i>suffix</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#stretch" translate="no">stretch</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QString &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#text" translate="no">text</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QBrush &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#textBrush" translate="no">textBrush</a></b>() const</td></tr>
@@ -91,6 +95,12 @@
 <tr><td class="memItemLeft rightAlign topAlign"> const QBrush &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#valueBrush" translate="no">valueBrush</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QColor &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#valueColor" translate="no">valueColor</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QFont &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#valueFont" translate="no">valueFont</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const QString &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#valuePrefix" translate="no">valuePrefix</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const QString &amp;</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#valueSuffix" translate="no">valueSuffix</a></b>() const</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegendblock.html#textFromValue" translate="no">textFromValue</a></b>(double <i>value</i>) const</td></tr>
 </table></div>
 <!-- $$$QCtmColorLegendBlock-description -->
 <div class="descr">
@@ -100,12 +110,12 @@
 <!-- @@@QCtmColorLegendBlock -->
 <div class="func">
 <h2>Member Function Documentation</h2>
-<!-- $$$QCtmColorLegendBlock[overload1]$$$QCtmColorLegendBlock -->
-<h3 class="fn" translate="no" id="QCtmColorLegendBlock">QCtmColorLegendBlock::<span class="name">QCtmColorLegendBlock</span>()</h3>
-<p>构造一个默认配置的颜色图例色块.</p>
+<!-- $$$QCtmColorLegendBlock[overload1]$$$QCtmColorLegendBlockQObject* -->
+<h3 class="fn" translate="no" id="QCtmColorLegendBlock"><code class="details extra" translate="no">[explicit]</code> QCtmColorLegendBlock::<span class="name">QCtmColorLegendBlock</span>(<span class="type"><a href="https://doc.qt.io/qt/qobject.html" translate="no">QObject</a></span> *<i>parent</i> = nullptr)</h3>
+<p>构造默认配置且父对象为 <i translate="no">parent</i> 的颜色图例色块.</p>
 <!-- @@@QCtmColorLegendBlock -->
 <!-- $$$~QCtmColorLegendBlock[overload1]$$$~QCtmColorLegendBlock -->
-<h3 class="fn" translate="no" id="dtor.QCtmColorLegendBlock"><code class="details extra" translate="no">[noexcept]</code> QCtmColorLegendBlock::<span class="name">~QCtmColorLegendBlock</span>()</h3>
+<h3 class="fn" translate="no" id="dtor.QCtmColorLegendBlock"><code class="details extra" translate="no">[override virtual noexcept]</code> QCtmColorLegendBlock::<span class="name">~QCtmColorLegendBlock</span>()</h3>
 <p>销毁颜色图例色块.</p>
 <!-- @@@~QCtmColorLegendBlock -->
 <!-- $$$borderBottom[overload1]$$$borderBottom -->
@@ -218,6 +228,16 @@
 <p>设置数值字体为 <i translate="no">font</i>. 该函数返回当前色块，以便链式调用.</p>
 <p><b>See also </b><a href="qctmcolorlegendblock.html#valueFont" translate="no">valueFont</a>.</p>
 <!-- @@@setValueFont -->
+<!-- $$$setValuePrefix[overload1]$$$setValuePrefixconstQString& -->
+<h3 class="fn" translate="no" id="setValuePrefix"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> &amp;QCtmColorLegendBlock::<span class="name">setValuePrefix</span>(const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;<i>prefix</i>)</h3>
+<p>设置色块数值的前缀为 <i translate="no">prefix</i>. 该函数返回当前色块，以便链式调用.</p>
+<p><b>See also </b><a href="qctmcolorlegendblock.html#valuePrefix" translate="no">valuePrefix</a> and <a href="qctmcolorlegendblock.html#setValueSuffix" translate="no">setValueSuffix</a>.</p>
+<!-- @@@setValuePrefix -->
+<!-- $$$setValueSuffix[overload1]$$$setValueSuffixconstQString& -->
+<h3 class="fn" translate="no" id="setValueSuffix"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> &amp;QCtmColorLegendBlock::<span class="name">setValueSuffix</span>(const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;<i>suffix</i>)</h3>
+<p>设置色块数值的后缀为 <i translate="no">suffix</i>. 该函数返回当前色块，以便链式调用.</p>
+<p><b>See also </b><a href="qctmcolorlegendblock.html#valueSuffix" translate="no">valueSuffix</a> and <a href="qctmcolorlegendblock.html#setValuePrefix" translate="no">setValuePrefix</a>.</p>
+<!-- @@@setValueSuffix -->
 <!-- $$$stretch[overload1]$$$stretch -->
 <h3 class="fn" translate="no" id="stretch"><span class="type">int</span> QCtmColorLegendBlock::<span class="name">stretch</span>() const</h3>
 <p>返回色块拉伸比例.</p>
@@ -243,6 +263,11 @@
 <p>返回设置的文本字体.</p>
 <p><b>See also </b><a href="qctmcolorlegendblock.html#setTextFont" translate="no">setTextFont</a>.</p>
 <!-- @@@textFont -->
+<!-- $$$textFromValue[overload1]$$$textFromValuedouble -->
+<h3 class="fn" translate="no" id="textFromValue"><code class="details extra" translate="no">[virtual protected]</code> <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> QCtmColorLegendBlock::<span class="name">textFromValue</span>(<span class="type">double</span> <i>value</i>) const</h3>
+<p>将数值 <i translate="no">value</i> 转换为文本. 子类可以重写此函数以自定义数值显示格式.</p>
+<p><b>See also </b><a href="qctmcolorlegendblock.html#setDecimal" translate="no">setDecimal</a> and <a href="qctmcolorlegendblock.html#decimal" translate="no">decimal</a>.</p>
+<!-- @@@textFromValue -->
 <!-- $$$value[overload1]$$$value -->
 <h3 class="fn" translate="no" id="value"><span class="type">std::optional</span>&lt;<span class="type">double</span>&gt; QCtmColorLegendBlock::<span class="name">value</span>() const</h3>
 <p>返回色块数值；未设置时返回空值.</p>
@@ -263,6 +288,16 @@
 <p>返回设置的数值字体.</p>
 <p><b>See also </b><a href="qctmcolorlegendblock.html#setValueFont" translate="no">setValueFont</a>.</p>
 <!-- @@@valueFont -->
+<!-- $$$valuePrefix[overload1]$$$valuePrefix -->
+<h3 class="fn" translate="no" id="valuePrefix">const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;QCtmColorLegendBlock::<span class="name">valuePrefix</span>() const</h3>
+<p>返回色块数值的前缀.</p>
+<p><b>See also </b><a href="qctmcolorlegendblock.html#setValuePrefix" translate="no">setValuePrefix</a>.</p>
+<!-- @@@valuePrefix -->
+<!-- $$$valueSuffix[overload1]$$$valueSuffix -->
+<h3 class="fn" translate="no" id="valueSuffix">const <span class="type"><a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a></span> &amp;QCtmColorLegendBlock::<span class="name">valueSuffix</span>() const</h3>
+<p>返回色块数值的后缀.</p>
+<p><b>See also </b><a href="qctmcolorlegendblock.html#setValueSuffix" translate="no">setValueSuffix</a>.</p>
+<!-- @@@valueSuffix -->
 </div>
         </div>
        </div>

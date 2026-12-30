@@ -182,11 +182,11 @@
             </function>
             <function name="~QCtmAbstractTitleBar" fullname="QCtmAbstractTitleBar::~QCtmAbstractTitleBar" href="qctmabstracttitlebar.html#dtor.QCtmAbstractTitleBar" status="active" access="public" location="QCtmAbstractTitleBar.h" documented="true" meta="destructor" virtual="virtual" override="true" noexcept="true" brief="析构函数" signature="~QCtmAbstractTitleBar() override"/>
         </class>
-        <class name="QCtmApplication" href="qctmapplication.html" status="active" access="public" location="QCtmApplication.h" documented="true" groups="QCustomUi" includefile="QCtmApplication.h" module="QCustomUi" brief="QApplication 的扩展，设置了默认样式和单实例运行的接口">
+        <class name="QCtmApplication" href="qctmapplication.html" status="active" access="public" location="QCtmApplication.h" documented="true" groups="QCustomUi" includefile="QCtmApplication.h" bases="QApplication" module="QCustomUi" brief="QApplication 的扩展，设置了默认样式和单实例运行的接口">
             <function name="QCtmApplication" fullname="QCtmApplication::QCtmApplication" href="qctmapplication.html#QCtmApplication" status="active" access="public" location="QCtmApplication.h" documented="true" meta="constructor" brief="构造函数 argc, argv, f, defaultStyle" signature="QCtmApplication(int &amp;argc, char **argv, int f, bool defaultStyle)">
                 <parameter type="int &amp;" name="argc" default=""/>
                 <parameter type="char **" name="argv" default=""/>
-                <parameter type="int" name="f" default=""/>
+                <parameter type="int" name="f" default="ApplicationFlags"/>
                 <parameter type="bool" name="defaultStyle" default="true"/>
             </function>
             <function name="checkOtherProcess" fullname="QCtmApplication::checkOtherProcess" href="qctmapplication.html#checkOtherProcess" status="active" access="public" location="QCtmApplication.h" documented="true" meta="plain" type="bool" brief="检测并返回其他程序是否持有相同的 key" signature="bool checkOtherProcess(const QString &amp;key)">
@@ -195,7 +195,7 @@
             <function name="setGetObjectDisabled" fullname="QCtmApplication::setGetObjectDisabled" href="qctmapplication.html#setGetObjectDisabled" status="active" access="public" location="QCtmApplication.h" documented="true" meta="plain" static="true" type="void" brief="禁用 WM_GETOBJECT 消息，解决Qt Bug导致的有道词典取词功能，致程序卡死的问题，默认不启用 d" signature="void setGetObjectDisabled(bool d)">
                 <parameter type="bool" name="d" default=""/>
             </function>
-            <function name="~QCtmApplication" fullname="QCtmApplication::~QCtmApplication" href="qctmapplication.html#dtor.QCtmApplication" status="active" access="public" location="QCtmApplication.h" documented="true" meta="destructor" noexcept="true" brief="析构函数" signature="~QCtmApplication()"/>
+            <function name="~QCtmApplication" fullname="QCtmApplication::~QCtmApplication" href="qctmapplication.html#dtor.QCtmApplication" status="active" access="public" location="QCtmApplication.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmApplication()"/>
         </class>
         <class name="QCtmCircleProgressBar" href="qctmcircleprogressbar.html" status="active" access="public" location="QCtmCircleProgressBar.h" documented="true" groups="QCustomUi" includefile="QCtmCircleProgressBar.h" bases="QWidget" module="QCustomUi" brief="圆形进度条">
             <function name="QCtmCircleProgressBar" fullname="QCtmCircleProgressBar::QCtmCircleProgressBar" href="qctmcircleprogressbar.html#QCtmCircleProgressBar" status="active" access="public" location="QCtmCircleProgressBar.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmCircleProgressBar(QWidget *parent)">
@@ -396,7 +396,7 @@
             </function>
             <function name="~QCtmClassifyTreeModel" fullname="QCtmClassifyTreeModel::~QCtmClassifyTreeModel" href="qctmclassifytreemodel.html#dtor.QCtmClassifyTreeModel" status="active" access="public" location="QCtmClassifyTreeModel.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmClassifyTreeModel()"/>
         </class>
-        <class name="QCtmClassifyTreeView" href="qctmclassifytreeview.html" status="active" access="public" location="QCtmClassifyTreeView.h" documented="true" groups="QCustomUi" includefile="QCtmClassifyTreeView.h" bases="QAbstractScrollArea" module="QCustomUi" brief="归类树视图">
+        <class name="QCtmClassifyTreeView" href="qctmclassifytreeview.html" status="active" access="public" location="QCtmClassifyTreeView.h" documented="true" groups="QCustomUi" includefile="QCtmClassifyTreeView.h" bases="QAbstractItemView" module="QCustomUi" brief="归类树视图">
             <function name="QCtmClassifyTreeView" fullname="QCtmClassifyTreeView::QCtmClassifyTreeView" href="qctmclassifytreeview.html#QCtmClassifyTreeView" status="active" access="public" location="QCtmClassifyTreeView.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmClassifyTreeView(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -518,27 +518,34 @@
                 <parameter type="Qt::Orientation" name="orientation" default=""/>
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
-            <function name="addBlock" fullname="QCtmColorLegend::addBlock" href="qctmcolorlegend.html#addBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="QCtmColorLegendBlock *" brief="在末尾添加并返回一个色块" signature="QCtmColorLegendBlock * addBlock()"/>
+            <function name="addBlock" fullname="QCtmColorLegend::addBlock" href="qctmcolorlegend.html#addBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="T *" brief="创建类型为 T 的色块并添加到末尾，返回新色块指针. T 必须是可默认构造的 QCtmColorLegendBlock 子类" signature="T * addBlock()"/>
+            <function name="addBlock" fullname="QCtmColorLegend::addBlock" href="qctmcolorlegend.html#addBlock-1" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" overload="true" overload-number="1" type="void" brief="在末尾添加由调用者创建的色块 block" signature="void addBlock(QCtmColorLegendBlock *block)">
+                <parameter type="QCtmColorLegendBlock *" name="block" default=""/>
+            </function>
             <function name="block" fullname="QCtmColorLegend::block" href="qctmcolorlegend.html#block" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="QCtmColorLegendBlock *" brief="返回第 index 个色块，索引无效时返回 nullptr" signature="QCtmColorLegendBlock * block(int index) const">
                 <parameter type="int" name="index" default=""/>
             </function>
             <function name="blockAt" fullname="QCtmColorLegend::blockAt" href="qctmcolorlegend.html#blockAt" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="QCtmColorLegendBlock *" brief="返回控件内像素坐标 position 所在的色块，未命中时返回 nullptr" signature="QCtmColorLegendBlock * blockAt(const QPoint &amp;position) const">
                 <parameter type="const QPoint &amp;" name="position" default=""/>
             </function>
-            <function name="clear" fullname="QCtmColorLegend::clear" href="qctmcolorlegend.html#clear" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="void" brief="清空所有色块" signature="void clear()"/>
+            <function name="clear" fullname="QCtmColorLegend::clear" href="qctmcolorlegend.html#clear" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="void" brief="清空并销毁所有色块" signature="void clear()"/>
             <function name="count" fullname="QCtmColorLegend::count" href="qctmcolorlegend.html#count" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="int" brief="返回色块数量" signature="int count() const"/>
             <function name="indexOf" fullname="QCtmColorLegend::indexOf" href="qctmcolorlegend.html#indexOf" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="int" brief="返回色块 block 的序号，不存在时返回 -1" signature="int indexOf(QCtmColorLegendBlock *block) const">
                 <parameter type="QCtmColorLegendBlock *" name="block" default=""/>
             </function>
-            <function name="insertBlock" fullname="QCtmColorLegend::insertBlock" href="qctmcolorlegend.html#insertBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="QCtmColorLegendBlock *" brief="在 index 位置插入并返回一个色块. 索引小于零时插入到开头，索引大于色块数量时插入到末尾" signature="QCtmColorLegendBlock * insertBlock(int index)">
+            <function name="insertBlock" fullname="QCtmColorLegend::insertBlock" href="qctmcolorlegend.html#insertBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="T *" brief="创建类型为 T 的色块并插入指定位置 index, 返回新色块指针. T 必须是可默认构造的 QCtmColorLegendBlock 子类" signature="T * insertBlock(int index)">
                 <parameter type="int" name="index" default=""/>
+            </function>
+            <function name="insertBlock" fullname="QCtmColorLegend::insertBlock" href="qctmcolorlegend.html#insertBlock-1" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" overload="true" overload-number="1" type="void" brief="在 index 位置插入由调用者创建的色块 block. 索引小于零时插入到开头，索引大于色块数量时插入到末尾. 成功插入后，色块由当前图例管理；空指针、重复色块或由其他图例管理的色块会被忽略" signature="void insertBlock(int index, QCtmColorLegendBlock *block)">
+                <parameter type="int" name="index" default=""/>
+                <parameter type="QCtmColorLegendBlock *" name="block" default=""/>
             </function>
             <function name="minimumSizeHint" fullname="QCtmColorLegend::minimumSizeHint" href="qctmcolorlegend.html#minimumSizeHint" status="active" access="protected" location="QCtmColorLegend.h" documented="true" meta="plain" virtual="virtual" const="true" override="true" type="QSize" brief="返回满足色块内容所需的最小尺寸" signature="QSize minimumSizeHint() const override"/>
             <function name="orientation" fullname="QCtmColorLegend::orientation" href="qctmcolorlegend.html#orientation" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" associated-property="orientation" type="Qt::Orientation" brief="返回色块排列方向" signature="Qt::Orientation orientation() const"/>
             <function name="paintEvent" fullname="QCtmColorLegend::paintEvent" href="qctmcolorlegend.html#paintEvent" status="active" access="protected" location="QCtmColorLegend.h" documented="true" meta="plain" virtual="virtual" override="true" type="void" signature="void paintEvent(QPaintEvent *) override">
                 <parameter type="QPaintEvent *" name="" default=""/>
             </function>
-            <function name="removeBlock" fullname="QCtmColorLegend::removeBlock" href="qctmcolorlegend.html#removeBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="void" brief="移除色块 block" signature="void removeBlock(QCtmColorLegendBlock *block)">
+            <function name="removeBlock" fullname="QCtmColorLegend::removeBlock" href="qctmcolorlegend.html#removeBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="void" brief="移除并销毁色块 block" signature="void removeBlock(QCtmColorLegendBlock *block)">
                 <parameter type="QCtmColorLegendBlock *" name="block" default=""/>
             </function>
             <function name="setOrientation" fullname="QCtmColorLegend::setOrientation" href="qctmcolorlegend.html#setOrientation" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" associated-property="orientation" type="void" brief="设置色块排列方向为 orientation" signature="void setOrientation(Qt::Orientation orientation)">
@@ -551,8 +558,10 @@
                 <setter name="setOrientation"/>
             </property>
         </class>
-        <class name="QCtmColorLegendBlock" href="qctmcolorlegendblock.html" status="active" access="public" location="QCtmColorLegend.h" documented="true" groups="QCustomUi" includefile="QCtmColorLegend.h" module="QCustomUi" brief="表示 QCtmColorLegend 中的一个颜色图例色块. 色块可设置背景、文本、数值及其字体、画刷和边框；色块由 QCtmColorLegend 管理">
-            <function name="QCtmColorLegendBlock" fullname="QCtmColorLegendBlock::QCtmColorLegendBlock" href="qctmcolorlegendblock.html#QCtmColorLegendBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="constructor" brief="构造一个默认配置的颜色图例色块" signature="QCtmColorLegendBlock()"/>
+        <class name="QCtmColorLegendBlock" href="qctmcolorlegendblock.html" status="active" access="public" location="QCtmColorLegend.h" documented="true" groups="QCustomUi" includefile="QCtmColorLegend.h" bases="QObject" module="QCustomUi" brief="表示 QCtmColorLegend 中的一个颜色图例色块. 色块可设置背景、文本、数值及其字体、画刷和边框；色块由 QCtmColorLegend 管理">
+            <function name="QCtmColorLegendBlock" fullname="QCtmColorLegendBlock::QCtmColorLegendBlock" href="qctmcolorlegendblock.html#QCtmColorLegendBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="constructor" explicit="true" brief="构造默认配置且父对象为 parent 的颜色图例色块" signature="QCtmColorLegendBlock(QObject *parent)">
+                <parameter type="QObject *" name="parent" default="nullptr"/>
+            </function>
             <function name="borderBottom" fullname="QCtmColorLegendBlock::borderBottom" href="qctmcolorlegendblock.html#borderBottom" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QPen &amp;" brief="返回色块下边框画笔" signature="const QPen &amp; borderBottom() const"/>
             <function name="borderLeft" fullname="QCtmColorLegendBlock::borderLeft" href="qctmcolorlegendblock.html#borderLeft" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QPen &amp;" brief="返回色块左边框画笔" signature="const QPen &amp; borderLeft() const"/>
             <function name="borderRight" fullname="QCtmColorLegendBlock::borderRight" href="qctmcolorlegendblock.html#borderRight" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QPen &amp;" brief="返回色块右边框画笔" signature="const QPen &amp; borderRight() const"/>
@@ -605,18 +614,29 @@
             <function name="setValueFont" fullname="QCtmColorLegendBlock::setValueFont" href="qctmcolorlegendblock.html#setValueFont" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="QCtmColorLegendBlock &amp;" brief="设置数值字体为 font. 该函数返回当前色块，以便链式调用" signature="QCtmColorLegendBlock &amp; setValueFont(const QFont &amp;font)">
                 <parameter type="const QFont &amp;" name="font" default=""/>
             </function>
+            <function name="setValuePrefix" fullname="QCtmColorLegendBlock::setValuePrefix" href="qctmcolorlegendblock.html#setValuePrefix" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="QCtmColorLegendBlock &amp;" brief="设置色块数值的前缀为 prefix. 该函数返回当前色块，以便链式调用" signature="QCtmColorLegendBlock &amp; setValuePrefix(const QString &amp;prefix)">
+                <parameter type="const QString &amp;" name="prefix" default=""/>
+            </function>
+            <function name="setValueSuffix" fullname="QCtmColorLegendBlock::setValueSuffix" href="qctmcolorlegendblock.html#setValueSuffix" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" type="QCtmColorLegendBlock &amp;" brief="设置色块数值的后缀为 suffix. 该函数返回当前色块，以便链式调用" signature="QCtmColorLegendBlock &amp; setValueSuffix(const QString &amp;suffix)">
+                <parameter type="const QString &amp;" name="suffix" default=""/>
+            </function>
             <function name="stretch" fullname="QCtmColorLegendBlock::stretch" href="qctmcolorlegendblock.html#stretch" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="int" brief="返回色块拉伸比例" signature="int stretch() const"/>
             <function name="text" fullname="QCtmColorLegendBlock::text" href="qctmcolorlegendblock.html#text" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QString &amp;" brief="返回色块文本" signature="const QString &amp; text() const"/>
             <function name="textBrush" fullname="QCtmColorLegendBlock::textBrush" href="qctmcolorlegendblock.html#textBrush" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QBrush &amp;" brief="返回文本画刷" signature="const QBrush &amp; textBrush() const"/>
             <function name="textColor" fullname="QCtmColorLegendBlock::textColor" href="qctmcolorlegendblock.html#textColor" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QColor &amp;" brief="返回文本颜色" signature="const QColor &amp; textColor() const"/>
             <function name="textFont" fullname="QCtmColorLegendBlock::textFont" href="qctmcolorlegendblock.html#textFont" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QFont &amp;" brief="返回设置的文本字体" signature="const QFont &amp; textFont() const"/>
+            <function name="textFromValue" fullname="QCtmColorLegendBlock::textFromValue" href="qctmcolorlegendblock.html#textFromValue" status="active" access="protected" location="QCtmColorLegend.h" documented="true" meta="plain" virtual="virtual" const="true" type="QString" brief="将数值 value 转换为文本. 子类可以重写此函数以自定义数值显示格式" signature="QString textFromValue(double value) const">
+                <parameter type="double" name="value" default=""/>
+            </function>
             <function name="value" fullname="QCtmColorLegendBlock::value" href="qctmcolorlegendblock.html#value" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="std::optional&lt;double&gt;" brief="返回色块数值；未设置时返回空值" signature="std::optional&lt;double&gt; value() const"/>
             <function name="valueBrush" fullname="QCtmColorLegendBlock::valueBrush" href="qctmcolorlegendblock.html#valueBrush" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QBrush &amp;" brief="返回数值画刷" signature="const QBrush &amp; valueBrush() const"/>
             <function name="valueColor" fullname="QCtmColorLegendBlock::valueColor" href="qctmcolorlegendblock.html#valueColor" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QColor &amp;" brief="返回数值颜色" signature="const QColor &amp; valueColor() const"/>
             <function name="valueFont" fullname="QCtmColorLegendBlock::valueFont" href="qctmcolorlegendblock.html#valueFont" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QFont &amp;" brief="返回设置的数值字体" signature="const QFont &amp; valueFont() const"/>
-            <function name="~QCtmColorLegendBlock" fullname="QCtmColorLegendBlock::~QCtmColorLegendBlock" href="qctmcolorlegendblock.html#dtor.QCtmColorLegendBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="destructor" noexcept="true" brief="销毁颜色图例色块" signature="~QCtmColorLegendBlock()"/>
+            <function name="valuePrefix" fullname="QCtmColorLegendBlock::valuePrefix" href="qctmcolorlegendblock.html#valuePrefix" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QString &amp;" brief="返回色块数值的前缀" signature="const QString &amp; valuePrefix() const"/>
+            <function name="valueSuffix" fullname="QCtmColorLegendBlock::valueSuffix" href="qctmcolorlegendblock.html#valueSuffix" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="plain" const="true" type="const QString &amp;" brief="返回色块数值的后缀" signature="const QString &amp; valueSuffix() const"/>
+            <function name="~QCtmColorLegendBlock" fullname="QCtmColorLegendBlock::~QCtmColorLegendBlock" href="qctmcolorlegendblock.html#dtor.QCtmColorLegendBlock" status="active" access="public" location="QCtmColorLegend.h" documented="true" meta="destructor" virtual="virtual" override="true" noexcept="true" brief="销毁颜色图例色块" signature="~QCtmColorLegendBlock() override"/>
         </class>
-        <class name="QCtmComboBox" href="qctmcombobox.html" status="active" access="public" location="QCtmComboBox.h" documented="true" groups="QCustomUi" includefile="QCtmComboBox.h" bases="QWidget" module="QCustomUi" brief="提供一个下拉列表可被样式表设置的combobox，以及其他功能补丁">
+        <class name="QCtmComboBox" href="qctmcombobox.html" status="active" access="public" location="QCtmComboBox.h" documented="true" groups="QCustomUi" includefile="QCtmComboBox.h" bases="QComboBox" module="QCustomUi" brief="提供一个下拉列表可被样式表设置的combobox，以及其他功能补丁">
             <function name="QCtmComboBox" fullname="QCtmComboBox::QCtmComboBox" href="qctmcombobox.html#QCtmComboBox" status="active" access="public" location="QCtmComboBox.h" documented="true" meta="constructor" explicit="true" brief="构造一个父窗口为 parent 的combobox对象" signature="QCtmComboBox(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -624,7 +644,7 @@
             <function name="showPopup" fullname="QCtmComboBox::showPopup" href="qctmcombobox.html#showPopup" status="active" access="protected" location="QCtmComboBox.h" documented="true" meta="plain" virtual="virtual" override="true" type="void" signature="void showPopup() override"/>
             <function name="~QCtmComboBox" fullname="QCtmComboBox::~QCtmComboBox" href="qctmcombobox.html#dtor.QCtmComboBox" status="active" access="public" location="QCtmComboBox.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="销毁该combobox对象" signature="~QCtmComboBox()"/>
         </class>
-        <class name="QCtmDialog" href="qctmdialog.html" status="active" access="public" location="QCtmDialog.h" documented="true" groups="QCustomUi" includefile="QCtmDialog.h" bases="QWidget" module="QCustomUi" brief="这是一个模态窗口，类似于QDialog，去掉了系统的边框和标题栏，用自定义的标题栏替代">
+        <class name="QCtmDialog" href="qctmdialog.html" status="active" access="public" location="QCtmDialog.h" documented="true" groups="QCustomUi" includefile="QCtmDialog.h" bases="QDialog" module="QCustomUi" brief="这是一个模态窗口，类似于QDialog，去掉了系统的边框和标题栏，用自定义的标题栏替代">
             <function name="QCtmDialog" fullname="QCtmDialog::QCtmDialog" href="qctmdialog.html#QCtmDialog" status="active" access="public" location="QCtmDialog.h" documented="true" meta="constructor" explicit="true" brief="构造一个父窗口为 parent 的窗口对象" signature="QCtmDialog(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -902,7 +922,7 @@
                 <notifier name="iconSizeChanged"/>
             </property>
         </class>
-        <class name="QCtmEditLabel" href="qctmeditlabel.html" status="active" access="public" location="QCtmEditLabel.h" documented="true" groups="QCustomUi" includefile="QCtmEditLabel.h" bases="QFrame" module="QCustomUi" brief="QLabel的扩展，可进行编辑">
+        <class name="QCtmEditLabel" href="qctmeditlabel.html" status="active" access="public" location="QCtmEditLabel.h" documented="true" groups="QCustomUi" includefile="QCtmEditLabel.h" bases="QLabel" module="QCustomUi" brief="QLabel的扩展，可进行编辑">
             <function name="QCtmEditLabel" fullname="QCtmEditLabel::QCtmEditLabel" href="qctmeditlabel.html#QCtmEditLabel" status="active" access="public" location="QCtmEditLabel.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent, f" signature="QCtmEditLabel(QWidget *parent, Qt::WindowFlags f)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
                 <parameter type="Qt::WindowFlags" name="f" default="Qt::WindowFlags()"/>
@@ -953,7 +973,7 @@
                 <setter name="setRevertButtonIcon"/>
             </property>
         </class>
-        <class name="QCtmFile" href="qctmfile.html" status="active" access="public" location="QCtmFile.h" documented="true" groups="QCustomUi" includefile="QCtmFile.h" module="QCustomUi" brief="文件操作类，提供文件读写的便捷方法">
+        <class name="QCtmFile" href="qctmfile.html" status="active" access="public" location="QCtmFile.h" documented="true" groups="QCustomUi" includefile="QCtmFile.h" bases="QFile" module="QCustomUi" brief="文件操作类，提供文件读写的便捷方法">
             <function name="load" fullname="QCtmFile::load" href="qctmfile.html#load" status="active" access="public" location="QCtmFile.h" documented="true" meta="plain" static="true" type="std::optional&lt;QByteArray&gt;" brief="加载文件 file, 可设置文件打开模式 mode, 如果读取文件失败返回 std::nullopt，读取成功返回文件内容" signature="std::optional&lt;QByteArray&gt; load(const QString &amp;file, QIODeviceBase::OpenMode mode)">
                 <parameter type="const QString &amp;" name="file" default=""/>
                 <parameter type="QIODeviceBase::OpenMode" name="mode" default="QIODevice::ReadOnly"/>
@@ -964,7 +984,7 @@
                 <parameter type="QIODeviceBase::OpenMode" name="mode" default="QIODevice::WriteOnly"/>
             </function>
         </class>
-        <class name="QCtmHeaderView" href="qctmheaderview.html" status="active" access="public" location="QCtmHeaderView.h" documented="true" groups="QCustomUi" includefile="QCtmHeaderView.h" bases="QAbstractScrollArea" module="QCustomUi" brief="自定义表头，提供了 checkbox 勾选功能">
+        <class name="QCtmHeaderView" href="qctmheaderview.html" status="active" access="public" location="QCtmHeaderView.h" documented="true" groups="QCustomUi" includefile="QCtmHeaderView.h" bases="QHeaderView" module="QCustomUi" brief="自定义表头，提供了 checkbox 勾选功能">
             <function name="QCtmHeaderView" fullname="QCtmHeaderView::QCtmHeaderView" href="qctmheaderview.html#QCtmHeaderView" status="active" access="public" location="QCtmHeaderView.h" documented="true" meta="constructor" explicit="true" brief="构造函数 orientation, parent" signature="QCtmHeaderView(Qt::Orientation orientation, QWidget *parent)">
                 <parameter type="Qt::Orientation" name="orientation" default=""/>
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
@@ -1102,7 +1122,7 @@
                 <setter name="setReadOnly"/>
             </property>
         </class>
-        <class name="QCtmInputDialog" href="qctminputdialog.html" status="active" access="public" location="QCtmInputDialog.h" documented="true" groups="QCustomUi" includefile="QCtmInputDialog.h" bases="QWidget" module="QCustomUi" brief="功能与QInputDialog相同，实现了QCustomUi的窗口风格">
+        <class name="QCtmInputDialog" href="qctminputdialog.html" status="active" access="public" location="QCtmInputDialog.h" documented="true" groups="QCustomUi" includefile="QCtmInputDialog.h" bases="QInputDialog" module="QCustomUi" brief="功能与QInputDialog相同，实现了QCustomUi的窗口风格">
             <function name="QCtmInputDialog" fullname="QCtmInputDialog::QCtmInputDialog" href="qctminputdialog.html#QCtmInputDialog" status="active" access="public" location="QCtmInputDialog.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent, flags" signature="QCtmInputDialog(QWidget *parent, Qt::WindowFlags flags)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
                 <parameter type="Qt::WindowFlags" name="flags" default="Qt::WindowFlags()"/>
@@ -1238,7 +1258,7 @@
                 <value name="DESC" value="1"/>
             </enum>
         </class>
-        <class name="QCtmLogFilterModel" href="qctmlogfiltermodel.html" status="active" access="public" location="QCtmLogFilterModel.h" documented="true" groups="QCustomUi" includefile="QCtmLogFilterModel.h" bases="QAbstractProxyModel" module="QCustomUi" brief="日志筛选 model">
+        <class name="QCtmLogFilterModel" href="qctmlogfiltermodel.html" status="active" access="public" location="QCtmLogFilterModel.h" documented="true" groups="QCustomUi" includefile="QCtmLogFilterModel.h" bases="QSortFilterProxyModel" module="QCustomUi" brief="日志筛选 model">
             <function name="QCtmLogFilterModel" fullname="QCtmLogFilterModel::QCtmLogFilterModel" href="qctmlogfiltermodel.html#QCtmLogFilterModel" status="active" access="public" location="QCtmLogFilterModel.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmLogFilterModel(QObject *parent)">
                 <parameter type="QObject *" name="parent" default="nullptr"/>
             </function>
@@ -1770,7 +1790,7 @@
                 <setter name="setTimeoutVisible"/>
             </property>
         </class>
-        <class name="QCtmMessageTipButton" href="qctmmessagetipbutton.html" status="active" access="public" location="QCtmMessageTipButton.h" documented="true" groups="QCustomUi" includefile="QCtmMessageTipButton.h" bases="QWidget" module="QCustomUi" brief="消息提示按钮">
+        <class name="QCtmMessageTipButton" href="qctmmessagetipbutton.html" status="active" access="public" location="QCtmMessageTipButton.h" documented="true" groups="QCustomUi" includefile="QCtmMessageTipButton.h" bases="QAbstractButton" module="QCustomUi" brief="消息提示按钮">
             <function name="QCtmMessageTipButton" fullname="QCtmMessageTipButton::QCtmMessageTipButton" href="qctmmessagetipbutton.html#QCtmMessageTipButton" status="active" access="public" location="QCtmMessageTipButton.h" documented="true" meta="constructor" explicit="true" brief="构造一个父对象为 parent 的消息提示按钮" signature="QCtmMessageTipButton(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -1933,7 +1953,7 @@
                 <setter name="setTouchControlStyle"/>
             </property>
         </class>
-        <class name="QCtmMultiComboBox" href="qctmmulticombobox.html" status="active" access="public" location="QCtmMultiComboBox.h" documented="true" groups="QCustomUi" includefile="QCtmMultiComboBox.h" bases="QWidget" module="QCustomUi" brief="可多选的ComboBox">
+        <class name="QCtmMultiComboBox" href="qctmmulticombobox.html" status="active" access="public" location="QCtmMultiComboBox.h" documented="true" groups="QCustomUi" includefile="QCtmMultiComboBox.h" bases="QComboBox" module="QCustomUi" brief="可多选的ComboBox">
             <function name="QCtmMultiComboBox" fullname="QCtmMultiComboBox::QCtmMultiComboBox" href="qctmmulticombobox.html#QCtmMultiComboBox" status="active" access="public" location="QCtmMultiComboBox.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmMultiComboBox(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -2280,7 +2300,7 @@
             </function>
             <function name="title" fullname="QCtmNavigationSidePane::title" href="qctmnavigationsidepane.html#title" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="plain" const="true" type="QString" brief="返回标题栏文字" signature="QString title() const"/>
             <function name="titleBarIsVisible" fullname="QCtmNavigationSidePane::titleBarIsVisible" href="qctmnavigationsidepane.html#titleBarIsVisible" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="plain" const="true" type="bool" brief="返回标题栏是否可见" signature="bool titleBarIsVisible() const"/>
-            <function name="viewContainer" fullname="QCtmNavigationSidePane::viewContainer" href="qctmnavigationsidepane.html#viewContainer" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="plain" const="true" type="int *" brief="返回容器窗口" signature="int * viewContainer() const"/>
+            <function name="viewContainer" fullname="QCtmNavigationSidePane::viewContainer" href="qctmnavigationsidepane.html#viewContainer" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="plain" const="true" type="QScrollArea *" brief="返回容器窗口" signature="QScrollArea * viewContainer() const"/>
             <function name="widget" fullname="QCtmNavigationSidePane::widget" href="qctmnavigationsidepane.html#widget" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="plain" const="true" type="QWidget *" brief="返回设置的窗口" signature="QWidget * widget() const"/>
             <function name="~QCtmNavigationSidePane" fullname="QCtmNavigationSidePane::~QCtmNavigationSidePane" href="qctmnavigationsidepane.html#dtor.QCtmNavigationSidePane" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmNavigationSidePane()"/>
             <enum name="DockArea" fullname="QCtmNavigationSidePane::DockArea" href="qctmnavigationsidepane.html#DockArea-enum" status="active" access="public" location="QCtmNavigationSidePane.h" documented="true" scoped="true">
@@ -2520,7 +2540,7 @@
             </function>
             <function name="~QCtmRecentModel" fullname="QCtmRecentModel::~QCtmRecentModel" href="qctmrecentmodel.html#dtor.QCtmRecentModel" status="active" access="public" location="QCtmRecentModel.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmRecentModel()"/>
         </class>
-        <class name="QCtmRecentView" href="qctmrecentview.html" status="active" access="public" location="QCtmRecentView.h" documented="true" groups="QCustomUi" includefile="QCtmRecentView.h" bases="QAbstractScrollArea" module="QCustomUi" brief="仿vs启动界面最近项目表view">
+        <class name="QCtmRecentView" href="qctmrecentview.html" status="active" access="public" location="QCtmRecentView.h" documented="true" groups="QCustomUi" includefile="QCtmRecentView.h" bases="QTreeView" module="QCustomUi" brief="仿vs启动界面最近项目表view">
             <function name="QCtmRecentView" fullname="QCtmRecentView::QCtmRecentView" href="qctmrecentview.html#QCtmRecentView" status="active" access="public" location="QCtmRecentView.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmRecentView(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -2559,7 +2579,7 @@
                 <setter name="setTopButtonVisible"/>
             </property>
         </class>
-        <class name="QCtmRecentViewDelegate" href="qctmrecentviewdelegate.html" status="active" access="public" location="QCtmRecentViewDelegate.h" documented="true" groups="QCustomUi" includefile="QCtmRecentViewDelegate.h" bases="QAbstractItemDelegate" module="QCustomUi" brief="仿vs启动界面最近项目表委托">
+        <class name="QCtmRecentViewDelegate" href="qctmrecentviewdelegate.html" status="active" access="public" location="QCtmRecentViewDelegate.h" documented="true" groups="QCustomUi" includefile="QCtmRecentViewDelegate.h" bases="QStyledItemDelegate" module="QCustomUi" brief="仿vs启动界面最近项目表委托">
             <function name="QCtmRecentViewDelegate" fullname="QCtmRecentViewDelegate::QCtmRecentViewDelegate" href="qctmrecentviewdelegate.html#QCtmRecentViewDelegate" status="active" access="public" location="QCtmRecentViewDelegate.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmRecentViewDelegate(QCtmRecentView *parent)">
                 <parameter type="QCtmRecentView *" name="parent" default=""/>
             </function>
@@ -2972,7 +2992,7 @@
         <class name="QCtmStyleSheet" href="qctmstylesheet.html" status="active" access="public" location="QCtmStyleSheet.h" documented="true" groups="QCustomUi" includefile="QCtmStyleSheet.h" module="QCustomUi" brief="默认样式表">
             <function name="defaultStyleSheet" fullname="QCtmStyleSheet::defaultStyleSheet" href="qctmstylesheet.html#defaultStyleSheet" status="active" access="public" location="QCtmStyleSheet.h" documented="true" meta="plain" static="true" type="QString" brief="返回默认样式表" signature="QString defaultStyleSheet()"/>
         </class>
-        <class name="QCtmSwitchButton" href="qctmswitchbutton.html" status="active" access="public" location="QCtmSwitchButton.h" documented="true" groups="QCustomUi" includefile="QCtmSwitchButton.h" bases="QWidget" module="QCustomUi" brief="状态切换按钮">
+        <class name="QCtmSwitchButton" href="qctmswitchbutton.html" status="active" access="public" location="QCtmSwitchButton.h" documented="true" groups="QCustomUi" includefile="QCtmSwitchButton.h" bases="QAbstractButton" module="QCustomUi" brief="状态切换按钮">
             <function name="QCtmSwitchButton" fullname="QCtmSwitchButton::QCtmSwitchButton" href="qctmswitchbutton.html#QCtmSwitchButton" status="active" access="public" location="QCtmSwitchButton.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmSwitchButton(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -3153,7 +3173,7 @@
                 <notifier name="iconSizeChanged"/>
             </property>
         </class>
-        <class name="QCtmTableItemDelegate" href="qctmtableitemdelegate.html" status="active" access="public" location="QCtmTableItemDelegate.h" documented="true" groups="QCustomUi" includefile="QCtmTableItemDelegate.h" bases="QAbstractItemDelegate" module="QCustomUi" brief="自定义 TableView 的委托，实现行的 hover">
+        <class name="QCtmTableItemDelegate" href="qctmtableitemdelegate.html" status="active" access="public" location="QCtmTableItemDelegate.h" documented="true" groups="QCustomUi" includefile="QCtmTableItemDelegate.h" bases="QStyledItemDelegate" module="QCustomUi" brief="自定义 TableView 的委托，实现行的 hover">
             <function name="QCtmTableItemDelegate" fullname="QCtmTableItemDelegate::QCtmTableItemDelegate" href="qctmtableitemdelegate.html#QCtmTableItemDelegate" status="active" access="public" location="QCtmTableItemDelegate.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmTableItemDelegate(QTableView *parent)">
                 <parameter type="QTableView *" name="parent" default=""/>
             </function>
@@ -3164,7 +3184,7 @@
             </function>
             <function name="~QCtmTableItemDelegate" fullname="QCtmTableItemDelegate::~QCtmTableItemDelegate" href="qctmtableitemdelegate.html#dtor.QCtmTableItemDelegate" status="active" access="public" location="QCtmTableItemDelegate.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmTableItemDelegate()"/>
         </class>
-        <class name="QCtmTableView" href="qctmtableview.html" status="active" access="public" location="QCtmTableView.h" documented="true" groups="QCustomUi" includefile="QCtmTableView.h" bases="QAbstractScrollArea" module="QCustomUi" brief="自定义外观的 TableView">
+        <class name="QCtmTableView" href="qctmtableview.html" status="active" access="public" location="QCtmTableView.h" documented="true" groups="QCustomUi" includefile="QCtmTableView.h" bases="QTableView" module="QCustomUi" brief="自定义外观的 TableView">
             <function name="QCtmTableView" fullname="QCtmTableView::QCtmTableView" href="qctmtableview.html#QCtmTableView" status="active" access="public" location="QCtmTableView.h" documented="true" meta="constructor" explicit="true" brief="构造函数 parent" signature="QCtmTableView(QWidget *parent)">
                 <parameter type="QWidget *" name="parent" default="nullptr"/>
             </function>
@@ -3537,13 +3557,13 @@
             <function name="setNavigationBar" fullname="QCtmWindow::setNavigationBar" href="qctmwindow.html#setNavigationBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" type="void" brief="设置导航栏 bar, bar 为nullptr时删除导航栏" signature="void setNavigationBar(QCtmNavigationBar *bar)">
                 <parameter type="QCtmNavigationBar *" name="bar" default=""/>
             </function>
-            <function name="setStatusBar" fullname="QCtmWindow::setStatusBar" href="qctmwindow.html#setStatusBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" type="void" brief="设置状态栏 statusBar, 当设置 statusBar 为 nullptr 时将删除状态栏" signature="void setStatusBar(int *statusBar)">
-                <parameter type="int *" name="statusBar" default=""/>
+            <function name="setStatusBar" fullname="QCtmWindow::setStatusBar" href="qctmwindow.html#setStatusBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" type="void" brief="设置状态栏 statusBar, 当设置 statusBar 为 nullptr 时将删除状态栏" signature="void setStatusBar(QStatusBar *statusBar)">
+                <parameter type="QStatusBar *" name="statusBar" default=""/>
             </function>
             <function name="setTitleBar" fullname="QCtmWindow::setTitleBar" href="qctmwindow.html#setTitleBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" type="void" brief="设置标题栏 titleBar, 当 titleBar 为 nullptr 时删除标题栏，如果删除标题栏后导航栏存在，则导航栏替代标题栏响应鼠标拖拽功能" signature="void setTitleBar(QCtmAbstractTitleBar *titleBar)">
                 <parameter type="QCtmAbstractTitleBar *" name="titleBar" default=""/>
             </function>
-            <function name="statusBar" fullname="QCtmWindow::statusBar" href="qctmwindow.html#statusBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" const="true" type="int *" brief="返回状态栏，如果状态栏对象不存在，QCtmWindow会自动创建一个状态栏对象返回" signature="int * statusBar() const"/>
+            <function name="statusBar" fullname="QCtmWindow::statusBar" href="qctmwindow.html#statusBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" const="true" type="QStatusBar *" brief="返回状态栏，如果状态栏对象不存在，QCtmWindow会自动创建一个状态栏对象返回" signature="QStatusBar * statusBar() const"/>
             <function name="titleBar" fullname="QCtmWindow::titleBar" href="qctmwindow.html#titleBar" status="active" access="public" location="QCtmWindow.h" documented="true" meta="plain" const="true" type="QCtmAbstractTitleBar *" brief="返回标题栏，当标题栏不存在时自动创建并返回标题栏" signature="QCtmAbstractTitleBar * titleBar() const"/>
             <function name="~QCtmWindow" fullname="QCtmWindow::~QCtmWindow" href="qctmwindow.html#dtor.QCtmWindow" status="active" access="public" location="QCtmWindow.h" documented="true" meta="destructor" virtual="virtual" noexcept="true" brief="析构函数" signature="~QCtmWindow()"/>
         </class>
@@ -3554,9 +3574,6 @@
             <variable name="path" fullname="QCtmRecentData::path" href="qctmrecentdata.html#path-var" status="active" access="public" location="QCtmRecentModel.h" documented="true" type="QString" static="false" brief="项目位置"/>
             <variable name="time" fullname="QCtmRecentData::time" href="qctmrecentdata.html#time-var" status="active" access="public" location="QCtmRecentModel.h" documented="true" type="QDateTime" static="false" brief="上一次打开的时间"/>
         </struct>
-        <page name="index.html" href="index.html" status="active" location="tool-name.qdoc" documented="true" subtype="page" title="&lt;Qt Tool&gt; Documentation" fulltitle="&lt;Qt Tool&gt; Documentation">
-            <contents name="about" title="About" level="1"/>
-        </page>
         <page name="index.html" href="index.html" status="active" location="index.qdoc" documented="true" subtype="page" title="QCustomUi" fulltitle="QCustomUi"/>
         <page name="search-results.html" href="search-results.html" status="active" location="search.qdoc" documented="true" subtype="page" title="Search Results" fulltitle="Search Results"/>
         <page name="http://wiki.qt.io/Qt_Localization" href="http://wiki.qt.io/Qt_Localization" status="active" location="qt-webpages.qdoc" documented="true" subtype="externalpage" title="external: Translating Qt Into Other Languages" fulltitle="external: Translating Qt Into Other Languages"/>

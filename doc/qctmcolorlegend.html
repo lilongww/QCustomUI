@@ -68,13 +68,15 @@
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#QCtmColorLegend" translate="no">QCtmColorLegend</a></b>(QWidget *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#QCtmColorLegend-1" translate="no">QCtmColorLegend</a></b>(Qt::Orientation <i>orientation</i>, QWidget *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#dtor.QCtmColorLegend" translate="no">~QCtmColorLegend</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> T *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#addBlock-1" translate="no">addBlock</a></b>(QCtmColorLegendBlock *<i>block</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#block" translate="no">block</a></b>(int <i>index</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#blockAt" translate="no">blockAt</a></b>(const QPoint &amp;<i>position</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#clear" translate="no">clear</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#count" translate="no">count</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#indexOf" translate="no">indexOf</a></b>(QCtmColorLegendBlock *<i>block</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QCtmColorLegendBlock *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a></b>(int <i>index</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> T *</td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a></b>(int <i>index</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#insertBlock-1" translate="no">insertBlock</a></b>(int <i>index</i>, QCtmColorLegendBlock *<i>block</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> Qt::Orientation </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#orientation" translate="no">orientation</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a></b>(QCtmColorLegendBlock *<i>block</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmcolorlegend.html#setOrientation" translate="no">setOrientation</a></b>(Qt::Orientation <i>orientation</i>)</td></tr>
@@ -119,8 +121,12 @@
 <p>销毁颜色图例及其持有的所有色块.</p>
 <!-- @@@~QCtmColorLegend -->
 <!-- $$$addBlock[overload1]$$$addBlock -->
-<h3 class="fn" translate="no" id="addBlock"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">addBlock</span>()</h3>
-<p>在末尾添加并返回一个色块.</p>
+<h3 class="fn" translate="no" id="addBlock">template &lt;typename T = <span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span>&gt; <span class="type">T</span> *QCtmColorLegend::<span class="name">addBlock</span>()</h3>
+<p>创建类型为 <code translate="no">T</code> 的色块并添加到末尾，返回新色块指针. <code translate="no">T</code> 必须是可默认构造的 <a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a> 子类.</p>
+<!-- @@@addBlock -->
+<!-- $$$addBlock$$$addBlockQCtmColorLegendBlock* -->
+<h3 class="fn" translate="no" id="addBlock-1"><span class="type">void</span> QCtmColorLegend::<span class="name">addBlock</span>(<span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *<i>block</i>)</h3>
+<p>在末尾添加由调用者创建的色块 <i translate="no">block</i>.</p>
 <p><b>See also </b><a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a> and <a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
 <!-- @@@addBlock -->
 <!-- $$$block[overload1]$$$blockint -->
@@ -135,7 +141,7 @@
 <!-- @@@blockAt -->
 <!-- $$$clear[overload1]$$$clear -->
 <h3 class="fn" translate="no" id="clear"><span class="type">void</span> QCtmColorLegend::<span class="name">clear</span>()</h3>
-<p>清空所有色块.</p>
+<p>清空并销毁所有色块.</p>
 <p><b>See also </b><a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
 <!-- @@@clear -->
 <!-- $$$count[overload1]$$$count -->
@@ -149,8 +155,12 @@
 <p><b>See also </b><a href="qctmcolorlegend.html#block" translate="no">block</a>.</p>
 <!-- @@@indexOf -->
 <!-- $$$insertBlock[overload1]$$$insertBlockint -->
-<h3 class="fn" translate="no" id="insertBlock"><span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *QCtmColorLegend::<span class="name">insertBlock</span>(<span class="type">int</span> <i>index</i>)</h3>
-<p>在 <i translate="no">index</i> 位置插入并返回一个色块. 索引小于零时插入到开头，索引大于色块数量时插入到末尾.</p>
+<h3 class="fn" translate="no" id="insertBlock">template &lt;typename T = <span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span>&gt; <span class="type">T</span> *QCtmColorLegend::<span class="name">insertBlock</span>(<span class="type">int</span> <i>index</i>)</h3>
+<p>创建类型为 <code translate="no">T</code> 的色块并插入指定位置 <i translate="no">index</i>, 返回新色块指针. <code translate="no">T</code> 必须是可默认构造的 <a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a> 子类.</p>
+<!-- @@@insertBlock -->
+<!-- $$$insertBlock$$$insertBlockintQCtmColorLegendBlock* -->
+<h3 class="fn" translate="no" id="insertBlock-1"><span class="type">void</span> QCtmColorLegend::<span class="name">insertBlock</span>(<span class="type">int</span> <i>index</i>, <span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *<i>block</i>)</h3>
+<p>在 <i translate="no">index</i> 位置插入由调用者创建的色块 <i translate="no">block</i>. 索引小于零时插入到开头，索引大于色块数量时插入到末尾. 成功插入后，色块由当前图例管理；空指针、重复色块或由其他图例管理的色块会被忽略.</p>
 <p><b>See also </b><a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a> and <a href="qctmcolorlegend.html#removeBlock" translate="no">removeBlock</a>.</p>
 <!-- @@@insertBlock -->
 <!-- $$$minimumSizeHint[overload1]$$$minimumSizeHint -->
@@ -170,7 +180,7 @@
 <!-- @@@paintEvent -->
 <!-- $$$removeBlock[overload1]$$$removeBlockQCtmColorLegendBlock* -->
 <h3 class="fn" translate="no" id="removeBlock"><span class="type">void</span> QCtmColorLegend::<span class="name">removeBlock</span>(<span class="type"><a href="qctmcolorlegendblock.html" translate="no">QCtmColorLegendBlock</a></span> *<i>block</i>)</h3>
-<p>移除色块 <i translate="no">block</i>.</p>
+<p>移除并销毁色块 <i translate="no">block</i>.</p>
 <p><b>See also </b><a href="qctmcolorlegend.html#clear" translate="no">clear</a>, <a href="qctmcolorlegend.html#addBlock" translate="no">addBlock</a>, and <a href="qctmcolorlegend.html#insertBlock" translate="no">insertBlock</a>.</p>
 <!-- @@@removeBlock -->
 <!-- $$$setOrientation -->

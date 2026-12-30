@@ -216,7 +216,6 @@
             </section>
         </toc>
         <keywords>
-            <keyword name="&lt;Qt Tool&gt; Documentation" id="&lt;Qt Tool&gt; Documentation" ref="index.html"/>
             <keyword name="QCtmAbstractLogModel" id="QCtmAbstractLogModel" ref="qctmabstractlogmodel.html"/>
             <keyword name="QCtmAbstractMessageTipData" id="QCtmAbstractMessageTipData" ref="qctmabstractmessagetipdata.html"/>
             <keyword name="QCtmAbstractMessageTipModel" id="QCtmAbstractMessageTipModel" ref="qctmabstractmessagetipmodel.html"/>
@@ -1154,6 +1153,8 @@
             <keyword name="setValueBrush" id="QCtmColorLegendBlock::setValueBrush" ref="qctmcolorlegendblock.html#setValueBrush"/>
             <keyword name="setValueColor" id="QCtmColorLegendBlock::setValueColor" ref="qctmcolorlegendblock.html#setValueColor"/>
             <keyword name="setValueFont" id="QCtmColorLegendBlock::setValueFont" ref="qctmcolorlegendblock.html#setValueFont"/>
+            <keyword name="setValuePrefix" id="QCtmColorLegendBlock::setValuePrefix" ref="qctmcolorlegendblock.html#setValuePrefix"/>
+            <keyword name="setValueSuffix" id="QCtmColorLegendBlock::setValueSuffix" ref="qctmcolorlegendblock.html#setValueSuffix"/>
             <keyword name="setVerticalSpace" id="QCtmClassifyTreeView::setVerticalSpace" ref="qctmclassifytreeview.html#setVerticalSpace"/>
             <keyword name="setView" id="QCtmMessageTipButton::setView" ref="qctmmessagetipbutton.html#setView"/>
             <keyword name="setWarningIcon" id="QCtmLogModel::setWarningIcon" ref="qctmlogmodel.html#setWarningIcon"/>
@@ -1258,6 +1259,7 @@
             <keyword name="textFont" id="QCtmColorLegendBlock::textFont" ref="qctmcolorlegendblock.html#textFont"/>
             <keyword name="textFormat" id="QCtmMessageBox::textFormat" ref="qctmmessagebox.html#textFormat"/>
             <keyword name="textFormat" id="QCtmMessageBox::textFormat" ref="qctmmessagebox.html#textFormat-prop"/>
+            <keyword name="textFromValue" id="QCtmColorLegendBlock::textFromValue" ref="qctmcolorlegendblock.html#textFromValue"/>
             <keyword name="textFromValue" id="QCtmLongLongSpinBox::textFromValue" ref="qctmlonglongspinbox.html#textFromValue"/>
             <keyword name="textFromValue" id="QCtmULongLongSpinBox::textFromValue" ref="qctmulonglongspinbox.html#textFromValue"/>
             <keyword name="textInteractionFlags" id="QCtmMessageBox::textInteractionFlags" ref="qctmmessagebox.html#textInteractionFlags"/>
@@ -1352,6 +1354,8 @@
             <keyword name="valueFont" id="QCtmColorLegendBlock::valueFont" ref="qctmcolorlegendblock.html#valueFont"/>
             <keyword name="valueFromText" id="QCtmLongLongSpinBox::valueFromText" ref="qctmlonglongspinbox.html#valueFromText"/>
             <keyword name="valueFromText" id="QCtmULongLongSpinBox::valueFromText" ref="qctmulonglongspinbox.html#valueFromText"/>
+            <keyword name="valuePrefix" id="QCtmColorLegendBlock::valuePrefix" ref="qctmcolorlegendblock.html#valuePrefix"/>
+            <keyword name="valueSuffix" id="QCtmColorLegendBlock::valueSuffix" ref="qctmcolorlegendblock.html#valueSuffix"/>
             <keyword name="verticalOffset" id="QCtmClassifyTreeView::verticalOffset" ref="qctmclassifytreeview.html#verticalOffset"/>
             <keyword name="verticalSpace" id="QCtmClassifyTreeView::verticalSpace" ref="qctmclassifytreeview.html#verticalSpace"/>
             <keyword name="view" id="QCtmMessageTipButton::view" ref="qctmmessagetipbutton.html#view"/>
@@ -1449,17 +1453,11 @@
             <file>images/bgrContent.png</file>
             <file>images/btn_next.png</file>
             <file>images/btn_prev.png</file>
-            <file>images/build-32x32.png</file>
             <file>images/bullet_dn.png</file>
             <file>images/bullet_sq.png</file>
-            <file>images/demo-32x32.png</file>
-            <file>images/getting-started.png</file>
             <file>images/home.png</file>
             <file>images/ico_out.png</file>
-            <file>images/installation.png</file>
             <file>images/logo.png</file>
-            <file>images/settings-32x32.png</file>
-            <file>images/tutorials.png</file>
             <file>index.html</file>
             <file>qctmabstractlogmodel-members.html</file>
             <file>qctmabstractlogmodel.html</file>

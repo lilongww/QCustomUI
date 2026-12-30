@@ -70,9 +70,9 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setCentralWidget" translate="no">setCentralWidget</a></b>(QWidget *<i>widget</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setMenuBar" translate="no">setMenuBar</a></b>(QMenuBar *<i>menuBar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setNavigationBar" translate="no">setNavigationBar</a></b>(QCtmNavigationBar *<i>bar</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setStatusBar" translate="no">setStatusBar</a></b>(int *<i>statusBar</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setStatusBar" translate="no">setStatusBar</a></b>(QStatusBar *<i>statusBar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#setTitleBar" translate="no">setTitleBar</a></b>(QCtmAbstractTitleBar *<i>titleBar</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> int *</td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#statusBar" translate="no">statusBar</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStatusBar *</td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#statusBar" translate="no">statusBar</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QCtmAbstractTitleBar *</td><td class="memItemRight bottomAlign"><b><a href="qctmwindow.html#titleBar" translate="no">titleBar</a></b>() const</td></tr>
 </table></div>
 <h2 id="reimplemented-protected-functions">Reimplemented Protected Functions</h2>
@@ -151,8 +151,8 @@
 <p>设置导航栏 <i translate="no">bar</i>, <i translate="no">bar</i> 为nullptr时删除导航栏.</p>
 <p><b>See also </b><a href="qctmwindow.html#navigationBar" translate="no">navigationBar</a>.</p>
 <!-- @@@setNavigationBar -->
-<!-- $$$setStatusBar[overload1]$$$setStatusBarint* -->
-<h3 class="fn" translate="no" id="setStatusBar"><span class="type">void</span> QCtmWindow::<span class="name">setStatusBar</span>(<span class="type">int</span> *<i>statusBar</i>)</h3>
+<!-- $$$setStatusBar[overload1]$$$setStatusBarQStatusBar* -->
+<h3 class="fn" translate="no" id="setStatusBar"><span class="type">void</span> QCtmWindow::<span class="name">setStatusBar</span>(<span class="type"><a href="https://doc.qt.io/qt/qstatusbar.html" translate="no">QStatusBar</a></span> *<i>statusBar</i>)</h3>
 <p>设置状态栏 <i translate="no">statusBar</i>, 当设置 <a href="qctmwindow.html#statusBar" translate="no">statusBar</a> 为 nullptr 时将删除状态栏.</p>
 <p><b>See also </b><a href="qctmwindow.html#statusBar" translate="no">statusBar</a>.</p>
 <!-- @@@setStatusBar -->
@@ -162,7 +162,7 @@
 <p><b>See also </b><a href="qctmwindow.html#titleBar" translate="no">titleBar</a>.</p>
 <!-- @@@setTitleBar -->
 <!-- $$$statusBar[overload1]$$$statusBar -->
-<h3 class="fn" translate="no" id="statusBar"><span class="type">int</span> *QCtmWindow::<span class="name">statusBar</span>() const</h3>
+<h3 class="fn" translate="no" id="statusBar"><span class="type"><a href="https://doc.qt.io/qt/qstatusbar.html" translate="no">QStatusBar</a></span> *QCtmWindow::<span class="name">statusBar</span>() const</h3>
 <p>返回状态栏，如果状态栏对象不存在，<a href="qctmwindow.html" translate="no">QCtmWindow</a>会自动创建一个状态栏对象返回.</p>
 <p><b>See also </b><a href="qctmwindow.html#setStatusBar" translate="no">setStatusBar</a>.</p>
 <!-- @@@statusBar -->

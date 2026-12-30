@@ -121,7 +121,9 @@ struct QCtmColorLegend::Impl
 */
 
 /*! \brief      构造水平排列且父窗口为 \a parent 的颜色图例. */
-QCtmColorLegend::QCtmColorLegend(QWidget* parent) : QCtmColorLegend(Qt::Horizontal, parent) {}
+QCtmColorLegend::QCtmColorLegend(QWidget* parent) : QCtmColorLegend(Qt::Horizontal, parent)
+{
+}
 
 /*!
     \brief      构造排列方向为 \a orientation 父窗口为 \a parent 的颜色图例.
@@ -177,7 +179,7 @@ int QCtmColorLegend::indexOf(QCtmColorLegendBlock* block) const
                                  m_impl->blocks.cend(),
                                  [block](const auto& item)
                                  {
-                                      return item == block;
+                                     return item == block;
                                  });
     return it == m_impl->blocks.cend() ? -1 : static_cast<int>(std::distance(m_impl->blocks.cbegin(), it));
 }
@@ -215,7 +217,7 @@ QCtmColorLegendBlock* QCtmColorLegend::blockAt(const QPoint& position) const
         const auto& blockObject = *m_impl->blocks[index];
         const auto& block       = *blockObject.m_impl;
         const auto minimum      = block.minimumSize(font(), m_impl->orientation, blockObject.formattedValue());
-        extents[index]     = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
+        extents[index]          = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
         minimumExtent += extents[index];
         totalStretch += std::max(0, block.stretch);
     }
@@ -251,7 +253,7 @@ void QCtmColorLegend::removeBlock(QCtmColorLegendBlock* block)
                                  m_impl->blocks.end(),
                                  [block](const auto& item)
                                  {
-                                      return item == block;
+                                     return item == block;
                                  });
     if (it == m_impl->blocks.end())
         return;
@@ -289,7 +291,8 @@ void QCtmColorLegend::insertBlock(int index, QCtmColorLegendBlock* block)
                                                           this,
                                                           [this, block]
                                                           {
-                                                              const auto it = std::find(m_impl->blocks.begin(), m_impl->blocks.end(), block);
+                                                              const auto it =
+                                                                  std::find(m_impl->blocks.begin(), m_impl->blocks.end(), block);
                                                               if (it == m_impl->blocks.end())
                                                                   return;
                                                               m_impl->blocks.erase(it);
@@ -302,7 +305,7 @@ void QCtmColorLegend::insertBlock(int index, QCtmColorLegendBlock* block)
 
 /*!
     \fn         template<typename T> T* QCtmColorLegend::insertBlock(int index)
-    \brief      创建类型为 \c T 的色块并插入指定位置，返回新色块指针.
+    \brief      创建类型为 \c T 的色块并插入指定位置 \a index, 返回新色块指针.
                 \c T 必须是可默认构造的 QCtmColorLegendBlock 子类.
 */
 
@@ -365,7 +368,7 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
         const auto& blockObject = *m_impl->blocks[index];
         const auto& block       = *blockObject.m_impl;
         const auto minimum      = block.minimumSize(font(), m_impl->orientation, blockObject.formattedValue());
-        extents[index]     = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
+        extents[index]          = m_impl->orientation == Qt::Horizontal ? minimum.width() : minimum.height();
         minimumExtent += extents[index];
         totalStretch += std::max(0, block.stretch);
     }
@@ -387,8 +390,8 @@ void QCtmColorLegend::paintEvent([[maybe_unused]] QPaintEvent*)
     {
         const auto& blockObject = *m_impl->blocks[index];
         const auto& block       = *blockObject.m_impl;
-        const auto rect   = m_impl->orientation == Qt::Horizontal ? QRectF(position, area.top(), extents[index], area.height())
-                                                                  : QRectF(area.left(), position, area.width(), extents[index]);
+        const auto rect         = m_impl->orientation == Qt::Horizontal ? QRectF(position, area.top(), extents[index], area.height())
+                                                                        : QRectF(area.left(), position, area.width(), extents[index]);
         position += extents[index];
 
         painter.fillRect(rect, block.brush);
