@@ -1,4 +1,4 @@
-﻿set(TARGET_NAME QCustomUi)
+set(TARGET_NAME QCustomUi)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
@@ -152,6 +152,7 @@ set(DISPLAYWIDGETS_HEADERS
  "QCtmAbstractTitleBar.h"
  "QCtmTitleBar.h"
  "QCtmCircleProgressBar.h"
+ "QCtmColorLegend.h"
 )
 set(DISPLAYWIDGETS_SOURCES
  "QCtmEditLabel.cpp"
@@ -162,6 +163,7 @@ set(DISPLAYWIDGETS_SOURCES
  "QCtmAbstractTitleBar.cpp"
  "QCtmTitleBar.cpp"
  "QCtmCircleProgressBar.cpp"
+ "QCtmColorLegend.cpp"
 )
 
 set(VIEW_HEADERS

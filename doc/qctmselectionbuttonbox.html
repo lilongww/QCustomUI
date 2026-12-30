@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <!-- QCtmSelectionButtonBox.cpp -->
   <meta name="description" content="选择按钮组合部件.">
-  <title>QCtmSelectionButtonBox Class | QCustomUi 1.24.0</title>
+  <meta name="keywords" content="class">
+  <title>QCtmSelectionButtonBox Class | QCustomUi 1.25.0</title>
   <link rel="stylesheet" type="text/css" href="style/offline-simple.css" />
   <script type="text/javascript">
     document.getElementsByTagName("link").item(0).setAttribute("href", "style/offline.css");
@@ -26,10 +27,10 @@
     <div class="main-rounded">
         <div class="navigationbar">
         <ul>
-<li><a href="index.html">QCustomUi 1.24.0</a></li>
+<li><a href="index.html">QCustomUi 1.25.0</a></li>
 <li><a href="qcustomui-module.html" translate="no">QCustomUi</a></li>
 <li>QCtmSelectionButtonBox</li>
-<li id="buildversion">QCustomUi 1.24.0 Reference Documentation</li>
+<li id="buildversion">QCustomUi 1.25.0 Reference Documentation</li>
     </ul>
     </div>
 </div>
@@ -291,15 +292,14 @@
 <div class="admonition note"><p><b>Note: </b>Setter function for property <a href="qctmselectionbuttonbox.html#checkedIndexes" translate="no">checkedIndexes</a>. </p>
 </div><div class="admonition note"><p><b>Note: </b>This slot is overloaded. To connect to this slot:
 
-<pre class="cpp" translate="no">
- // Connect using qOverload:
+<pre class="cpp" translate="no"><code class="cpp"> // Connect using qOverload:
  connect(sender, &SenderClass::signal,
          ctmSelectionButtonBox, qOverload<const QVector<int> &>(&QCtmSelectionButtonBox::setChecked));
 
  // Or using a lambda as wrapper:
  connect(sender, &SenderClass::signal,
          ctmSelectionButtonBox, [receiver = ctmSelectionButtonBox](const QVector<int> &indexes) { receiver->setChecked(indexes); });
-</pre>
+</code></pre>
 
 For more examples and approaches, see <a href="https://doc.qt.io/qt/signalsandslots.html#connecting-overloaded-slots">connecting to overloaded slots</a>.</p>
 </div><p><b>See also </b><a href="qctmselectionbuttonbox.html#isChecked" translate="no">isChecked</a>() and <a href="qctmselectionbuttonbox.html#checkedIndexes" translate="no">checkedIndexes</a>.</p>
@@ -310,15 +310,14 @@ For more examples and approaches, see <a href="https://doc.qt.io/qt/signalsandsl
 <div class="admonition note"><p><b>Note: </b>Setter function for property <a href="qctmselectionbuttonbox.html#checkedIndexes" translate="no">checkedIndexes</a>. </p>
 </div><div class="admonition note"><p><b>Note: </b>This slot is overloaded. To connect to this slot:
 
-<pre class="cpp" translate="no">
- // Connect using qOverload:
+<pre class="cpp" translate="no"><code class="cpp"> // Connect using qOverload:
  connect(sender, &SenderClass::signal,
          ctmSelectionButtonBox, qOverload<int, bool>(&QCtmSelectionButtonBox::setChecked));
 
  // Or using a lambda as wrapper:
  connect(sender, &SenderClass::signal,
          ctmSelectionButtonBox, [receiver = ctmSelectionButtonBox](int index, bool checked) { receiver->setChecked(index, checked); });
-</pre>
+</code></pre>
 
 For more examples and approaches, see <a href="https://doc.qt.io/qt/signalsandslots.html#connecting-overloaded-slots">connecting to overloaded slots</a>.</p>
 </div><p><b>See also </b><a href="qctmselectionbuttonbox.html#isChecked" translate="no">isChecked</a>.</p>

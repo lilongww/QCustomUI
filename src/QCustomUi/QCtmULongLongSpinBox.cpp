@@ -87,6 +87,11 @@
     \brief      输入框显示整数的填充字符，默认为空格字符' '.
 */
 
+/*!
+    \fn         void QCtmULongLongSpinBox::textChanged(const QString& text)
+    \brief      输入框显示文本改变时发出该信号，参数 \a text 表示当前显示文本.
+*/
+
 class QCtmULongLongSpinBoxPrivate : public QAbstractSpinBoxPrivate
 {
     Q_DECLARE_PUBLIC(QCtmULongLongSpinBox)

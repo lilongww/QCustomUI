@@ -63,6 +63,12 @@ struct QCtmRecentView::Impl
 */
 
 /*!
+    \fn         void QCtmRecentView::onRowsRemoved(const QModelIndex& parent, int first, int last)
+    \brief      父索引 \a parent 下的行被移除时更新视图状态.
+    \internal
+*/
+
+/*!
     \brief      构造函数 \a parent.
 */
 QCtmRecentView::QCtmRecentView(QWidget* parent) : QTreeView(parent), m_impl(std::make_unique<Impl>())

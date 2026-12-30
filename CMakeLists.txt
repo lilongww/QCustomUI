@@ -1,6 +1,6 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
-project(QCustomUi VERSION "1.24.2")
+project(QCustomUi VERSION "1.25.0")
 enable_testing()
 
 set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
@@ -27,5 +27,6 @@ include(${PROJECT_SOURCE_DIR}/cmake/ExportHelper.cmake)
 export_config(${PROJECT_NAME} ${INSTALL_LIBRARYDIR} ${INSTALL_INCLUDEDIR})
 
 option(BUILD_STATIC "Build QCustomUi static library." OFF)
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
 
 add_subdirectory(src)
